@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pressroom — Offset Printing, Demy, Double Demy &amp; Double Cap | Asian Press</title>
+  <link rel="icon" type="image/png" href="assets/ap-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="section-kicker">Asian Press · Pressroom Capabilities</div>
+      <h1 class="section-condensed-title" style="font-size:clamp(42px,6vw,72px);">Offset Printing &amp; Sheet Formats</h1>
+      <p style="max-width:720px;font-size:17px;color:var(--text-secondary);margin:14px 0 22px;">
+        Single-colour monochrome/spot and calibrated 4-colour CMYK lithography on Demy, Double Demy, and Double Cap sheets — engineered for books, brochures, and multilingual illustrated publications.
+      </p>
+      <div class="pill-row">
+        <a href="quote.html" class="btn-pill btn-pill-primary">Estimate Sheets &amp; Quote</a>
+        <a href="templates.html" class="btn-pill btn-pill-outline">Download Press Dielines</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Single vs Multicolour Offset -->
+  <section class="page-section" id="offset-printing" style="background:var(--bg-pure);border-bottom:1px solid var(--border-hairline);">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <div class="section-kicker">Lithographic Colour Control</div>
+          <h2 class="section-condensed-title">Single Colour &amp; Multicolour</h2>
+        </div>
+        <p class="section-editorial-copy">
+          Whether it is a 500-page academic book in crisp black ink or a 4-colour illustrated brochure, plate-to-blanket transfer keeps ink density uniform from sheet 1 to sheet 50,000.
+        </p>
+      </div>
+
+      <div class="bento-grid">
+        <div class="spec-card">
+          <div>
+            <span class="spec-card-code">MODE 01 · MONO / SPOT</span>
+            <h3>Single-Colour Offset</h3>
+            <p style="color:var(--text-secondary);">Ideal for novels, textbooks, ledgers, exam booklets, manuals, and spot-Pantone stationery.</p>
+            <ul style="padding-left:18px;font-size:14px;color:var(--text-secondary);line-height:1.7;">
+              <li>Deep solid blacks &amp; sharp hairline serifs across any script</li>
+              <li>Custom Pantone / Reflex Blue / Crimson spot ink mixing</li>
+              <li>60–120 GSM Maplitho, Creamwove, Newsprint &amp; Bond stocks</li>
+            </ul>
+          </div>
+          <div class="studio-slot" style="min-height:150px;margin-top:16px;">
+            <span class="studio-slot-badge">1-Colour Press Sheets</span>
+          </div>
+        </div>
+
+        <div class="spec-card">
+          <div>
+            <span class="spec-card-code">MODE 02 · PROCESS CMYK</span>
+            <h3>4-Colour Multicolour Offset</h3>
+            <p style="color:var(--text-secondary);">Full-spectrum Cyan, Magenta, Yellow &amp; Black reproduction for covers, brochures, catalogs, and illustrated editions.</p>
+            <ul style="padding-left:18px;font-size:14px;color:var(--text-secondary);line-height:1.7;">
+              <li>175–200 LPI halftone screening for smooth skin tones &amp; art</li>
+              <li>Tight ±0.05 mm colour-to-colour registration</li>
+              <li>90–350 GSM Matte/Gloss Art Paper &amp; Art Card</li>
+            </ul>
+          </div>
+          <div class="studio-slot" style="min-height:150px;margin-top:16px;">
+            <span class="studio-slot-badge">4-Colour Brochures</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sheet Sizes & Signature Folding -->
+  <section class="page-section" id="sheet-sizes">
+    <div class="container">
+      <div class="section-header-row" id="folding">
+        <div>
+          <div class="section-kicker">Commercial Paper Formats</div>
+          <h2 class="section-condensed-title">Demy, Double Demy &amp; Double Cap</h2>
+        </div>
+        <p class="section-editorial-copy" data-region-unit></p>
+      </div>
+
+      <div class="spec-grid-3" id="sheet-cards-root"></div>
+
+      <div style="margin-top:34px;overflow-x:auto;">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Sheet Format</th>
+              <th>Inches (Uncut)</th>
+              <th>Millimetres (mm)</th>
+              <th>Gripper Margin</th>
+              <th>Folding Signatures</th>
+              <th>Typical Applications</th>
+            </tr>
+          </thead>
+          <tbody id="sheet-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- All Languages & Illustrations -->
+  <section class="page-section" id="multilingual" style="background:var(--bg-pure);border-top:1px solid var(--border-hairline);">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <div class="section-kicker">Global &amp; Regional Publishing</div>
+          <h2 class="section-condensed-title">Any Language &amp; Illustrations</h2>
+        </div>
+        <p class="section-editorial-copy">
+          Your print matter can be supplied in any language script, equation set, or artwork format — from classic Tamil literature and Arabic calligraphy to complex technical diagrams and full-colour children's illustrations.
+        </p>
+      </div>
+
+      <div class="spec-grid-3">
+        <div class="spec-card">
+          <span class="spec-card-code">SCRIPTS · ALL LANGUAGES</span>
+          <h3>Multilingual Typography</h3>
+          <p style="font-size:14px;color:var(--text-secondary);">
+            Tamil, English, Hindi, Sanskrit, Arabic, Urdu, Malayalam, Telugu, Kannada, and bilingual parallel-column editions rendered crisp at high plate resolution.
+          </p>
+        </div>
+        <div class="spec-card">
+          <span class="spec-card-code">ARTWORK · LINE &amp; HALFTONE</span>
+          <h3>Illustrations &amp; Diagrams</h3>
+          <p style="font-size:14px;color:var(--text-secondary);">
+            Pen-and-ink line drawings, architectural blueprints, mathematical charts, botanical plates, and full-bleed painted illustrations.
+          </p>
+        </div>
+        <div class="spec-card">
+          <span class="spec-card-code">PRE-PRESS · CHECKED</span>
+          <h3>Press-Ready Verification</h3>
+          <p style="font-size:14px;color:var(--text-secondary);">
+            We verify embedded/outlined fonts, 300+ DPI artwork resolution, rich-black settings, and 3 mm bleed before exposing plates.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const sheets = window.ASIAN_PRESS.sheetSizes;
+      document.getElementById("sheet-cards-root").innerHTML = sheets
+        .map(
+          (s) => `
+          <div class="spec-card">
+            <div>
+              <span class="spec-card-code">${s.altNames}</span>
+              <h3>${s.name}</h3>
+              <p style="font-family:var(--font-mono);font-size:13px;color:var(--ap-indigo);margin:0 0 10px;">
+                ${s.inches}<br/>${s.mm}
+              </p>
+              <p style="font-size:14px;color:var(--text-secondary);margin-bottom:14px;">${s.typicalUse}</p>
+              <div style="border-top:1px solid var(--border-hairline);padding-top:12px;">
+                <div style="font-family:var(--font-mono);font-size:11px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Folded Book / Brochure Sizes</div>
+                ${s.foldedSizes
+                  .map(
+                    (f) => `<div style="display:flex;justify-content:space-between;font-size:13px;padding:3px 0;">
+                      <strong>${f.sig}</strong>
+                      <span style="font-family:var(--font-mono);color:var(--text-secondary);">${f.trimmed}</span>
+                    </div>`
+                  )
+                  .join("")}
+              </div>
+            </div>
+            <a href="templates.html?sheet=${s.id}" class="btn-pill btn-pill-outline" style="margin-top:18px;font-size:13px;padding:9px 16px;">Download ${s.name} Dieline →</a>
+          </div>`
+        )
+        .join("");
+
+      document.getElementById("sheet-table-body").innerHTML = sheets
+        .map(
+          (s) => `
+          <tr>
+            <td><strong>${s.name}</strong><br/><span style="font-size:12px;color:var(--text-muted);">${s.altNames}</span></td>
+            <td style="font-family:var(--font-mono);font-size:12.5px;">${s.inches}</td>
+            <td style="font-family:var(--font-mono);font-size:12.5px;">${s.mm}</td>
+            <td style="font-family:var(--font-mono);font-size:12.5px;">${s.gripperMm} mm</td>
+            <td>${s.foldedSizes.map((f) => f.sig.split(" ")[0]).join(" / ")}</td>
+            <td style="color:var(--text-secondary);">${s.typicalUse}</td>
+          </tr>`
+        )
+        .join("");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bindery — Book Making, Trimming &amp; Cover Binding | Asian Press</title>
+  <link rel="icon" type="image/png" href="assets/ap-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="site-header-mount"></div>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="section-kicker">Asian Press · Book Making &amp; Post-Press</div>
+      <h1 class="section-condensed-title" style="font-size:clamp(42px,6vw,72px);">Cover Binding &amp; 3-Side Trimming</h1>
+      <p style="max-width:720px;font-size:17px;color:var(--text-secondary);margin:14px 0 22px;">
+        From folded Demy, Double Demy, and Double Cap signatures through section sewing, softcover PUR/EVA perfect binding, rigid cloth hardcovers, lay-flat wiro, and hydraulic 3-side guillotine trimming.
+      </p>
+      <div class="pill-row">
+        <a href="quote.html" class="btn-pill btn-pill-primary">Calculate Spine &amp; Request Quote</a>
+        <a href="templates.html" class="btn-pill btn-pill-outline">Cover Wrap Dielines</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Binding Cards -->
+  <section class="page-section" id="binding-types">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <div class="section-kicker">Book &amp; Brochure Architecture</div>
+          <h2 class="section-condensed-title">Binding Lineup</h2>
+        </div>
+        <p class="section-editorial-copy">
+          Every binding style is matched to page count, paper GSM, opening angle, and daily handling requirements.
+        </p>
+      </div>
+
+      <div class="spec-grid-3" id="bindery-cards-root"></div>
+    </div>
+  </section>
+
+  <!-- 3-Side Hydraulic Trimming & Finishing -->
+  <section class="page-section" id="trimming" style="background:var(--bg-pure);border-top:1px solid var(--border-hairline);">
+    <div class="container">
+      <div class="blueprint-layout">
+        <div>
+          <div class="section-kicker">Precision Finishing</div>
+          <h2 class="section-condensed-title" style="margin-bottom:14px;">Book Making &amp; 3-Side Trim</h2>
+          <p style="font-size:15.5px;color:var(--text-secondary);line-height:1.65;margin-bottom:18px;">
+            After signatures are collated and bound into covers, every book or brochure passes through our hydraulic guillotine trimming workflow — removing folded head edges, foot margins, and fore-edge creep cleanly so full-bleed artwork runs razor-sharp to the edge.
+          </p>
+          <div class="blueprint-ledger">
+            <div class="ledger-row">
+              <span class="ledger-code">01</span>
+              <span class="ledger-name">Collation &amp; Inspection</span>
+              <span class="ledger-spec">Signature sequence check</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-code">02</span>
+              <span class="ledger-name">Spine Prep &amp; Creasing</span>
+              <span class="ledger-spec">Hinge + spine score</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-code">03</span>
+              <span class="ledger-name">Lamination Protection</span>
+              <span class="ledger-spec">Matte / Gloss thermal film</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-code">04</span>
+              <span class="ledger-name">3-Side Guillotine Trim</span>
+              <span class="ledger-spec">±0.2 mm square finish</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="studio-slot" style="min-height:340px;">
+          <span class="studio-slot-badge">Bindery &amp; Trimming</span>
+          <h3 class="studio-slot-title">Trimmed Book Edges &amp; Covers</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const methods = window.ASIAN_PRESS.bindingMethods;
+      document.getElementById("bindery-cards-root").innerHTML = methods
+        .map(
+          (m) => `
+          <div class="spec-card">
+            <div>
+              <span class="spec-card-code">${m.code} · ${m.badge}</span>
+              <h3>${m.name}</h3>
+              <p style="font-size:14px;color:var(--text-secondary);margin-bottom:12px;">${m.summary}</p>
+              <p style="font-size:13px;background:var(--bg-apple);padding:10px 12px;border-radius:8px;margin-bottom:12px;">
+                <strong>Best for:</strong> ${m.bestFor}
+              </p>
+              <ul style="padding-left:18px;font-size:13px;color:var(--text-secondary);margin:0;">
+                ${m.specs.map((sp) => `<li style="margin-bottom:4px;">${sp}</li>`).join("")}
+              </ul>
+            </div>
+            <a href="quote.html?binding=${m.id}" class="btn-pill btn-pill-outline" style="margin-top:18px;font-size:13px;padding:9px 16px;">Quote This Binding →</a>
+          </div>`
+        )
+        .join("");
+    });
+  </script>
+</body>
+</html>
