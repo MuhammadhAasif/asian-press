@@ -254,7 +254,7 @@
         <div class="footer-inquiry-bar">
           <div class="container footer-inquiry-inner">
             <form class="footer-inquiry-form" id="ap-footer-callback-form">
-              <input type="text" id="ap-footer-quick-note" placeholder="Phone, email, or job spec (e.g. 1,000 Demy books)..." required />
+              <input type="text" id="ap-footer-quick-note" placeholder="Phone, email, or job spec..." required />
               <button type="submit" class="btn-pill btn-pill-outline-light" style="padding:8px 16px;font-size:12px;white-space:nowrap;flex-shrink:0;">SEND TO WHATSAPP</button>
             </form>
             <div style="font-family:var(--font-mono);font-size:11.5px;color:rgba(255,255,255,0.65);">

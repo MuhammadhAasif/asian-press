@@ -1191,6 +1191,7 @@ button, input, select, textarea {
 
 .footer-inquiry-form input {
   flex: 1;
+  min-width: 0;
   background: transparent;
   border: none;
   border-bottom: 1px solid rgba(255, 255, 255, 0.25);
@@ -1633,6 +1634,16 @@ button, input, select, textarea {
   .story-card {
     min-height: 280px;
     padding: 22px;
+  }
+  .footer-inquiry-form {
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    max-width: 100%;
+  }
+  .footer-inquiry-form input,
+  .footer-inquiry-form button {
+    width: 100%;
   }
 }
 
