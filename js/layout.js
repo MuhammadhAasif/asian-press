@@ -269,7 +269,7 @@
           <div class="footer-columns">
             <div>
               <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px;">
-                <img src="${data.brand.logoPath}" onerror="this.src='${data.brand.logoFallbackPath}'" alt="AP Seal" style="width:44px;height:44px;border-radius:50%;background:#fff;" />
+                <img src="${data.brand.logoPath}" onerror="this.src='${data.brand.logoFallbackPath}'" alt="AP Seal" style="height:46px;width:auto;object-fit:contain;" />
                 <div>
                   <div style="font-weight:700;font-size:15px;">${data.brand.name}</div>
                   <div style="font-family:var(--font-serif);font-style:italic;font-size:13px;color:var(--ap-magenta-soft);">${data.brand.tagline}</div>
