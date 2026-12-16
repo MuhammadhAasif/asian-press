@@ -25,7 +25,7 @@
         <a href="#press-simulator" class="btn-pill btn-pill-outline">Explore Pressroom</a>
       </div>
 
-      <div class="studio-slot hero-stage">
+      <div class="studio-slot hero-stage" data-photo-slot="hero">
         <span class="studio-slot-badge">Hero Showcase</span>
         <h2 class="studio-slot-title">Offset Press &amp; Bound Editions</h2>
       </div>
@@ -40,150 +40,73 @@
   <!-- 3. CRAIGHILL SPLIT INTERACTIVE SERVICE SHOWCASE -->
   <section class="split-showcase" id="services-showcase" aria-label="Services showcase">
     <div class="split-stage">
-      <div class="studio-slot split-stage-slot" id="split-slot-box">
+      <div class="studio-slot split-stage-slot" id="split-slot-box" style="margin-bottom:0;">
         <span class="studio-slot-badge" id="split-slot-label">Offset Printing</span>
         <h3 class="studio-slot-title" id="split-slot-photo-title">Press Cylinders &amp; Sheets</h3>
-      </div>
-
-      <div class="split-stage-meta">
-        <div class="split-stage-tag" id="split-meta-tag">1-COLOUR &amp; 4-COLOUR CMYK</div>
-        <h3 class="split-stage-headline" id="split-meta-headline">High-definition lithography for books &amp; brochures.</h3>
-        <a href="pressroom.html" id="split-meta-link" class="btn-pill btn-pill-primary" style="margin-top:10px;padding:8px 18px;font-size:13px;">Explore →</a>
       </div>
     </div>
 
     <div class="split-list" id="split-list-root"></div>
   </section>
 
-  <!-- 4. APPLE-STYLE 2x2 BENTO TILES -->
+  <!-- 4. CLEAN CARD BENTO TILES -->
   <section class="bento-section">
     <div class="bento-grid">
       <article class="bento-tile">
-        <div>
+        <div class="bento-head">
           <h2 class="bento-title">Single &amp; Multicolour</h2>
-          <p class="bento-copy">Monochrome text, spot Pantone &amp; 4-colour CMYK.</p>
-          <div class="pill-row is-centered">
-            <a href="pressroom.html#offset-printing" class="btn-pill btn-pill-primary">Learn more</a>
-            <a href="quote.html" class="btn-pill btn-pill-outline">Get Quote</a>
-          </div>
+          <p class="bento-copy">Black &amp; white or full-colour printing.</p>
         </div>
-        <div class="studio-slot bento-slot">
+        <div class="studio-slot bento-slot" data-photo-slot="bentoOffset">
           <span class="studio-slot-badge">1C &amp; 4C Sheets</span>
+        </div>
+        <div class="bento-foot">
+          <span class="bento-foot-note">Books, brochures &amp; spot Pantone runs.</span>
+          <a href="quote.html" class="btn-pill btn-pill-primary">Get Quote</a>
         </div>
       </article>
 
       <article class="bento-tile is-dark">
-        <div>
+        <div class="bento-head">
           <h2 class="bento-title">Demy, D/Demy &amp; Double Cap</h2>
-          <p class="bento-copy">Precision signature folding from 4pp to 32pp.</p>
-          <div class="pill-row is-centered">
-            <a href="pressroom.html#sheet-sizes" class="btn-pill btn-pill-primary">Learn more</a>
-            <a href="templates.html" class="btn-pill btn-pill-outline-light">Dielines</a>
-          </div>
+          <p class="bento-copy">Standard paper sizes &amp; clean folding.</p>
         </div>
-        <div class="studio-slot is-dark bento-slot">
+        <div class="studio-slot is-dark bento-slot" data-photo-slot="bentoFolding">
           <span class="studio-slot-badge">Folded Signatures</span>
+        </div>
+        <div class="bento-foot">
+          <span class="bento-foot-note">4pp, 8pp, 16pp &amp; 32pp book sections.</span>
+          <a href="quote.html" class="btn-pill btn-pill-primary">Get Quote</a>
         </div>
       </article>
 
       <article class="bento-tile is-indigo">
-        <div>
+        <div class="bento-head">
           <h2 class="bento-title">Book Making &amp; Trimming</h2>
-          <p class="bento-copy">Section sewing and 3-side hydraulic trimming.</p>
-          <div class="pill-row is-centered">
-            <a href="bindery.html" class="btn-pill btn-pill-outline-light">Learn more</a>
-            <a href="quote.html" class="btn-pill btn-pill-outline-light">Estimate Spine</a>
-          </div>
+          <p class="bento-copy">Neatly cut &amp; assembled books.</p>
         </div>
-        <div class="studio-slot is-dark bento-slot">
+        <div class="studio-slot is-dark bento-slot" data-photo-slot="bentoTrimming">
           <span class="studio-slot-badge">Trimmed Book Blocks</span>
+        </div>
+        <div class="bento-foot">
+          <span class="bento-foot-note">Section sewing &amp; 3-side hydraulic trim.</span>
+          <a href="quote.html" class="btn-pill btn-pill-outline-light">Get Quote</a>
         </div>
       </article>
 
       <article class="bento-tile">
-        <div>
+        <div class="bento-head">
           <h2 class="bento-title">Soft, Hard &amp; Wiro Binding</h2>
-          <p class="bento-copy">Perfect bound, case bound, wire-O &amp; center-pin.</p>
-          <div class="pill-row is-centered">
-            <a href="bindery.html#binding-types" class="btn-pill btn-pill-primary">Learn more</a>
-            <a href="quote.html" class="btn-pill btn-pill-outline">Get Quote</a>
-          </div>
+          <p class="bento-copy">Softcover, hardcover &amp; spiral binding.</p>
         </div>
-        <div class="studio-slot bento-slot">
+        <div class="studio-slot bento-slot" data-photo-slot="bentoBinding">
           <span class="studio-slot-badge">Bound Editions</span>
         </div>
+        <div class="bento-foot">
+          <span class="bento-foot-note">Perfect bound, case bound &amp; wire-O.</span>
+          <a href="quote.html" class="btn-pill btn-pill-primary">Get Quote</a>
+        </div>
       </article>
-    </div>
-  </section>
-
-  <!-- 5. CRAIGHILL [A]-[E] ANNOTATED SHEET & BINDERY BLUEPRINT -->
-  <section class="blueprint-section" id="sheet-anatomy">
-    <div class="container">
-      <div class="section-header-row">
-        <div>
-          <div class="section-kicker">Technical Blueprint</div>
-          <h2 class="section-condensed-title">Sheet-to-Book Anatomy</h2>
-        </div>
-      </div>
-
-      <div class="blueprint-layout">
-        <div class="blueprint-board">
-          <svg viewBox="0 0 720 420" style="width:100%;height:auto;display:block;" xmlns="http://www.w3.org/2000/svg" aria-label="Annotated press sheet and book anatomy">
-            <rect x="0" y="0" width="720" height="420" fill="#FAFAF8" rx="10" />
-            <rect x="40" y="34" width="420" height="330" fill="#FFFFFF" stroke="#0E0A6B" stroke-width="2" />
-            <rect x="40" y="34" width="420" height="24" fill="#FFF2F9" stroke="#FF008C" stroke-dasharray="4 3" />
-            <text x="250" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#FF008C">GRIPPER MARGIN (12–14 MM)</text>
-
-            <g stroke="#111111" stroke-width="1" fill="#F5F5F7">
-              <rect x="64" y="76" width="176" height="122" />
-              <rect x="260" y="76" width="176" height="122" />
-              <rect x="64" y="214" width="176" height="122" />
-              <rect x="260" y="214" width="176" height="122" />
-            </g>
-            <line x1="250" y1="62" x2="250" y2="354" stroke="#0E0A6B" stroke-width="1.5" stroke-dasharray="6 4" />
-            <line x1="48" y1="206" x2="452" y2="206" stroke="#0E0A6B" stroke-width="1.5" stroke-dasharray="6 4" />
-            <text x="152" y="128" text-anchor="middle" font-family="Newsreader, serif" font-size="15" fill="#111">Any Language</text>
-            <text x="152" y="148" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#525257">தமிழ் · हिन्दी · العربية · EN</text>
-            <circle cx="348" cy="136" r="28" fill="none" stroke="#FF008C" stroke-width="1.6" />
-            <path d="M 326 150 L 342 124 L 356 142 L 368 128" fill="none" stroke="#0E0A6B" stroke-width="2" />
-
-            <g transform="translate(510, 76)">
-              <rect x="0" y="0" width="22" height="260" fill="#0E0A6B" rx="2" />
-              <rect x="22" y="0" width="152" height="260" fill="#FFFFFF" stroke="#111111" stroke-width="2" />
-              <rect x="28" y="8" width="138" height="244" fill="none" stroke="#FF008C" stroke-dasharray="5 3" stroke-width="1.4" />
-              <text x="98" y="122" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="22" fill="#0E0A6B">BOUND</text>
-              <text x="98" y="146" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="800" font-size="22" fill="#0E0A6B">EDITION</text>
-              <text x="98" y="172" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#525257">SOFT / HARD / WIRO</text>
-            </g>
-
-            <g class="bp-pin" data-bp="0" transform="translate(88, 46)" style="cursor:pointer;">
-              <rect x="-15" y="-12" width="30" height="24" rx="4" fill="#0E0A6B" />
-              <text x="0" y="4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12" fill="#FFF">[A]</text>
-            </g>
-            <g class="bp-pin" data-bp="1" transform="translate(152, 184)" style="cursor:pointer;">
-              <rect x="-15" y="-12" width="30" height="24" rx="4" fill="#111111" />
-              <text x="0" y="4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12" fill="#FFF">[B]</text>
-            </g>
-            <g class="bp-pin" data-bp="2" transform="translate(250, 206)" style="cursor:pointer;">
-              <rect x="-15" y="-12" width="30" height="24" rx="4" fill="#111111" />
-              <text x="0" y="4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12" fill="#FFF">[C]</text>
-            </g>
-            <g class="bp-pin" data-bp="3" transform="translate(521, 206)" style="cursor:pointer;">
-              <rect x="-15" y="-12" width="30" height="24" rx="4" fill="#FF008C" />
-              <text x="0" y="4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12" fill="#FFF">[D]</text>
-            </g>
-            <g class="bp-pin" data-bp="4" transform="translate(676, 84)" style="cursor:pointer;">
-              <rect x="-15" y="-12" width="30" height="24" rx="4" fill="#111111" />
-              <text x="0" y="4" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="12" fill="#FFF">[E]</text>
-            </g>
-          </svg>
-        </div>
-
-        <div>
-          <div class="blueprint-ledger" id="bp-ledger-root"></div>
-          <div id="bp-detail-box" style="margin-top:12px;background:#FFFFFF;border:1px solid var(--border-hairline);border-radius:12px;padding:14px;font-size:13.5px;color:var(--text-secondary);"></div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -194,7 +117,7 @@
       <div class="quote-attr" id="heritage-quote-attr"></div>
     </div>
 
-    <div class="studio-slot is-dark quote-media-slot">
+    <div class="studio-slot is-dark quote-media-slot" data-photo-slot="quoteWorkshop">
       <span class="studio-slot-badge">Workshop</span>
       <h3 class="studio-slot-title">Asian Press Floor</h3>
     </div>
@@ -233,9 +156,9 @@
 
   <div id="site-footer-mount"></div>
 
-  <script src="js/data.js"></script>
-  <script src="js/layout.js"></script>
-  <script src="js/press-simulator.js"></script>
+  <script type="module" src="js/data.js"></script>
+  <script type="module" src="js/layout.js"></script>
+  <script type="module" src="js/press-simulator.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       window.initPressSimulator("press-simulator-root");
@@ -245,11 +168,15 @@
 
       function updateSplit(idx) {
         const item = splitItems[idx];
-        document.getElementById("split-slot-label").textContent = item.label;
-        document.getElementById("split-slot-photo-title").textContent = item.photoSlot.replace(/^PHOTO SLOT \d+ — /, "").replace(/ \(4:3\)$/, "");
-        document.getElementById("split-meta-tag").textContent = item.tag;
-        document.getElementById("split-meta-headline").textContent = item.headline;
-        document.getElementById("split-meta-link").setAttribute("href", item.href);
+        const box = document.getElementById("split-slot-box");
+        const src = (window.ASIAN_PRESS.images || {})[item.photoKey];
+        if (src) {
+          box.classList.add("has-photo");
+          box.innerHTML = `<img src="${src}" alt="${item.label}" />`;
+        } else {
+          box.classList.remove("has-photo");
+          box.innerHTML = `<span class="studio-slot-badge">${item.label}</span><h3 class="studio-slot-title">${item.photoSlot.replace(/^PHOTO SLOT \d+ — /, "").replace(/ \(4:3\)$/, "")}</h3>`;
+        }
 
         listRoot.querySelectorAll(".split-list-item").forEach((el, i) => {
           el.classList.toggle("is-active", i === idx);
@@ -271,38 +198,6 @@
         el.addEventListener("focus", () => updateSplit(Number(el.dataset.splitIdx)));
       });
       updateSplit(0);
-
-      const callouts = window.ASIAN_PRESS.sheetCallouts;
-      const bpRoot = document.getElementById("bp-ledger-root");
-      const bpDetail = document.getElementById("bp-detail-box");
-
-      function selectBlueprint(idx) {
-        const c = callouts[idx];
-        bpRoot.querySelectorAll(".ledger-row").forEach((r, i) => r.classList.toggle("is-active", i === idx));
-        document.querySelectorAll(".bp-pin rect").forEach((rect, i) => {
-          rect.setAttribute("fill", i === idx ? "#FF008C" : i === 0 ? "#0E0A6B" : "#111111");
-        });
-        bpDetail.innerHTML = `<strong style="color:var(--ap-indigo);">${c.code} ${c.title}:</strong> ${c.detail}`;
-      }
-
-      bpRoot.innerHTML = callouts
-        .map(
-          (c, idx) => `
-          <div class="ledger-row ${idx === 0 ? "is-active" : ""}" data-bp-row="${idx}">
-            <span class="ledger-code">${c.code}</span>
-            <span class="ledger-name">${c.title}</span>
-            <span class="ledger-spec">${c.spec}</span>
-          </div>`
-        )
-        .join("");
-
-      bpRoot.querySelectorAll(".ledger-row").forEach((row) => {
-        row.addEventListener("click", () => selectBlueprint(Number(row.dataset.bpRow)));
-      });
-      document.querySelectorAll(".bp-pin").forEach((pin) => {
-        pin.addEventListener("click", () => selectBlueprint(Number(pin.dataset.bp)));
-      });
-      selectBlueprint(0);
 
       const h = window.ASIAN_PRESS.heritage;
       document.getElementById("heritage-quote-text").textContent = h.quoteText;

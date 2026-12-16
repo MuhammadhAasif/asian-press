@@ -1,0 +1,33 @@
+{
+  "brand": {
+    "name": "Asian Press",
+    "tagline": "All you need in one place"
+  },
+  "color": {
+    "bg-page": { "$value": "#F7F7F5", "$type": "color" },
+    "bg-pure": { "$value": "#FFFFFF", "$type": "color" },
+    "bg-apple": { "$value": "#F5F5F7", "$type": "color" },
+    "bg-studio": { "$value": "#E7E7E4", "$type": "color" },
+    "bg-ink": { "$value": "#111111", "$type": "color" },
+    "bg-charcoal": { "$value": "#1C1C1E", "$type": "color" },
+    "ap-indigo": { "$value": "#0E0A6B", "$type": "color" },
+    "ap-indigo-mid": { "$value": "#1E2678", "$type": "color" },
+    "ap-magenta": { "$value": "#FF008C", "$type": "color" },
+    "ap-magenta-soft": { "$value": "#F7B7D9", "$type": "color" },
+    "ap-blush": { "$value": "#FFF2F9", "$type": "color" },
+    "text-primary": { "$value": "#111111", "$type": "color" },
+    "text-secondary": { "$value": "#525257", "$type": "color" },
+    "text-muted": { "$value": "#76767C", "$type": "color" }
+  },
+  "typography": {
+    "display": { "$value": "Barlow Condensed", "$type": "fontFamily" },
+    "serif": { "$value": "Newsreader", "$type": "fontFamily" },
+    "sans": { "$value": "Inter", "$type": "fontFamily" },
+    "mono": { "$value": "JetBrains Mono", "$type": "fontFamily" }
+  },
+  "radius": {
+    "pill": { "$value": "9999px", "$type": "dimension" },
+    "card": { "$value": "18px", "$type": "dimension" },
+    "sm": { "$value": "8px", "$type": "dimension" }
+  }
+}

@@ -23,6 +23,29 @@ window.ASIAN_PRESS = {
   },
 
   /**
+   * Centralized Photo Map
+   * Drop your .jpg/.png/.webp files into public/assets/photos/
+   * and set the path below (e.g. "assets/photos/hero.jpg") to replace placeholders.
+   */
+  images: {
+    hero: "",
+    splitOffset: "",
+    splitFolding: "",
+    splitBookMaking: "",
+    splitBinding: "",
+    splitAll: "",
+    bentoOffset: "",
+    bentoFolding: "",
+    bentoTrimming: "",
+    bentoBinding: "",
+    quoteWorkshop: "",
+    pressroomMono: "",
+    pressroomCmyk: "",
+    binderyTrim: "",
+    aboutWorkshop: ""
+  },
+
+  /**
    * Editable Heritage & Machine Profile
    * Update these strings anytime to populate the About page & Quote block.
    */
@@ -198,6 +221,7 @@ window.ASIAN_PRESS = {
       summary:
         "Sharp text in any language paired with crisp illustrations, halftones, and process colour across 60–350 GSM stocks.",
       specs: ["Single Colour (Black / Spot Pantone)", "Multicolour (4-Colour CMYK)", "Any Script & Illustration Artwork"],
+      photoKey: "splitOffset",
       photoSlot: "PHOTO SLOT 01 — Offset Press Cylinders & Printed Sheets (4:3)",
       href: "pressroom.html"
     },
@@ -209,6 +233,7 @@ window.ASIAN_PRESS = {
       summary:
         "Precision buckle and knife folding across Demy, Double Demy, and Double Cap formats into 4pp, 8pp, 16pp, and 32pp sections.",
       specs: ["Demy (17.5\"×22.5\" / 18\"×23\")", "Double Demy (22.5\"×35\" / 23\"×36\")", "Double Cap (17\"×27\") · 4pp to 32pp"],
+      photoKey: "splitFolding",
       photoSlot: "PHOTO SLOT 02 — Folded Signatures & Paper Stacks (4:3)",
       href: "pressroom.html#folding"
     },
@@ -220,6 +245,7 @@ window.ASIAN_PRESS = {
       summary:
         "Gathering, section sewing, spine milling, and three-side hydraulic guillotine trimming for razor-straight book edges.",
       specs: ["Signature Gathering & Section Sewing", "3-Side Hydraulic Guillotine Trimming", "Creasing, Scoring & Gatefolds"],
+      photoKey: "splitBookMaking",
       photoSlot: "PHOTO SLOT 03 — Trimmed Book Blocks & Guillotine Edge (4:3)",
       href: "bindery.html"
     },
@@ -231,6 +257,7 @@ window.ASIAN_PRESS = {
       summary:
         "From flexible PUR/EVA softcovers and cloth-wrapped hardbound cases to lay-flat Wiro spirals and saddle-stitched brochures.",
       specs: ["Softcover (Perfect Bound PUR / EVA)", "Hardcover (Case Bound / Board & Cloth)", "Wiro, Spiral & Saddle Stitch"],
+      photoKey: "splitBinding",
       photoSlot: "PHOTO SLOT 04 — Softcover, Hardcover & Wiro Bound Editions (4:3)",
       href: "bindery.html#binding-types"
     },
@@ -242,6 +269,7 @@ window.ASIAN_PRESS = {
       summary:
         "Download press-sheet dielines, run an instant sheet & spine estimator, or dispatch your job spec directly to our press team.",
       specs: ["Downloadable Demy / D-Demy / D-Cap Dielines", "Instant Sheet & Spine Width Estimator", "Direct WhatsApp & Email Dispatch"],
+      photoKey: "splitAll",
       photoSlot: "PHOTO SLOT 05 — Asian Press Workshop Overview (4:3)",
       href: "quote.html"
     }

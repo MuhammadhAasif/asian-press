@@ -15,6 +15,8 @@
     const stages = window.ASIAN_PRESS.pressStages;
     let colorMode = "cmyk"; // 'cmyk' | 'mono'
     let lastProgress = 0;
+    let lastStageIdx = -1;
+    let rafPending = false;
 
     const cmykUnits = [
       { code: "C", name: "CYAN", color: "#00AEEF", plateTint: "#D9F2FC", x: 245 },
@@ -294,33 +296,19 @@
             <div class="scroll-progress-rail" aria-hidden="true">
               <div class="scroll-progress-fill" id="press-progress-fill"></div>
             </div>
-            <div class="press-pills-row" id="press-pills-row"></div>
           </div>
         </div>
       </div>
     `;
 
     const track = document.getElementById("press-scroll-track");
+    const stageEl = track.querySelector(".press-sticky-stage");
     const svgHost = document.getElementById("press-svg-host");
     const progressFill = document.getElementById("press-progress-fill");
-    const pillsRow = document.getElementById("press-pills-row");
     const captionEl = document.getElementById("press-active-caption");
 
-    pillsRow.innerHTML = stages
-      .map(
-        (st, idx) => `
-        <button type="button" class="press-step-pill ${idx === 0 ? "is-active" : ""}" data-step="${idx}">
-          <span class="press-step-pill-code">${st.code}</span>
-          <span class="press-step-pill-title">${st.short}</span>
-        </button>`
-      )
-      .join("");
-
-    pillsRow.querySelectorAll(".press-step-pill").forEach((btn) => {
-      btn.addEventListener("click", () => jumpToStage(Number(btn.dataset.step)));
-    });
-
     function renderSvg() {
+      lastStageIdx = -1;
       svgHost.innerHTML = colorMode === "cmyk" ? build4ColorSvg() : build1ColorSvg();
       svgHost.querySelectorAll(".sim-pin").forEach((pin) => {
         pin.addEventListener("click", () => jumpToStage(Number(pin.dataset.idx)));
@@ -329,7 +317,8 @@
     }
 
     function highlightStage(idx) {
-      pillsRow.querySelectorAll(".press-step-pill").forEach((el, i) => el.classList.toggle("is-active", i === idx));
+      if (idx === lastStageIdx) return;
+      lastStageIdx = idx;
       svgHost.querySelectorAll(".sim-pin rect").forEach((rect, i) => {
         rect.setAttribute("fill", i === idx ? "#FF008C" : i === 0 ? "#0E0A6B" : "#111111");
       });
@@ -340,7 +329,7 @@
     function jumpToStage(idx) {
       const rect = track.getBoundingClientRect();
       const trackTop = window.scrollY + rect.top;
-      const scrollable = Math.max(track.offsetHeight - window.innerHeight, 200);
+      const scrollable = Math.max(track.offsetHeight - stageEl.offsetHeight, 200);
       const targetProgress = (idx + 0.5) / stages.length;
       window.scrollTo({ top: trackTop + scrollable * targetProgress, behavior: "smooth" });
       highlightStage(idx);
@@ -389,10 +378,15 @@
     }
 
     function onScroll() {
-      const rect = track.getBoundingClientRect();
-      const scrollable = Math.max(track.offsetHeight - window.innerHeight, 1);
-      const progress = -rect.top / scrollable;
-      updateFromProgress(progress);
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
+        const rect = track.getBoundingClientRect();
+        const scrollable = Math.max(track.offsetHeight - stageEl.offsetHeight, 1);
+        const progress = -rect.top / scrollable;
+        updateFromProgress(progress);
+      });
     }
 
     mount.querySelectorAll("[data-ink]").forEach((btn) => {

@@ -100,12 +100,9 @@
       <!-- Sticky Apple-Style Navigation -->
       <header class="site-header">
         <div class="nav-inner">
-          <a href="index.html" class="nav-brand">
+          <a href="index.html" class="nav-brand" aria-label="Asian Press Home">
             <div class="nav-logo-wrap">
               <img src="${data.brand.logoPath}" onerror="this.src='${data.brand.logoFallbackPath}'" alt="Asian Press AP Logo" />
-            </div>
-            <div class="nav-brand-text">
-              <span class="nav-brand-name">Asian Press</span>
             </div>
           </a>
 
@@ -258,7 +255,7 @@
           <div class="container footer-inquiry-inner">
             <form class="footer-inquiry-form" id="ap-footer-callback-form">
               <input type="text" id="ap-footer-quick-note" placeholder="Phone, email, or job spec (e.g. 1,000 Demy books)..." required />
-              <button type="submit" class="btn-pill btn-pill-outline-light" style="padding:8px 18px;font-size:12.5px;">SEND TO WHATSAPP →</button>
+              <button type="submit" class="btn-pill btn-pill-outline-light" style="padding:8px 16px;font-size:12px;white-space:nowrap;flex-shrink:0;">SEND TO WHATSAPP</button>
             </form>
             <div style="font-family:var(--font-mono);font-size:11.5px;color:rgba(255,255,255,0.65);">
               Region: <strong data-region-label style="color:#fff;"></strong>
@@ -350,9 +347,22 @@
     });
   }
 
+  window.hydratePhotoSlots = function () {
+    const imgs = (window.ASIAN_PRESS && window.ASIAN_PRESS.images) || {};
+    document.querySelectorAll("[data-photo-slot]").forEach((el) => {
+      const key = el.getAttribute("data-photo-slot");
+      const src = imgs[key];
+      if (src) {
+        el.classList.add("has-photo");
+        el.innerHTML = `<img src="${src}" alt="Asian Press — ${key}" loading="lazy" />`;
+      }
+    });
+  };
+
   document.addEventListener("DOMContentLoaded", () => {
     renderHeader();
     renderFooter();
     updateRegionReadouts();
+    window.hydratePhotoSlots();
   });
 })();
