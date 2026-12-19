@@ -4,10 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Asian Press — Offset Printing &amp; Book Bindery | Tiruchirappalli</title>
-  <link rel="icon" type="image/png" href="assets/ap-logo.png" />
+  <link rel="icon" type="image/png" href="assets/ap-logo-sm.png" />
+  <link rel="preload" as="image" href="assets/shopfloor.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Arvo:wght@700&family=Barlow+Condensed:wght@600;700;800&family=Chakra+Petch:wght@700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,600&family=Michroma&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Orbitron:wght@700;800&family=Poppins:ital,wght@0,800;1,800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Arvo:wght@700&family=Barlow+Condensed:wght@600;700;800&family=Chakra+Petch:wght@700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,600&family=Michroma&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Orbitron:wght@700;800&family=Poppins:ital,wght@0,800;1,800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Arvo:wght@700&family=Barlow+Condensed:wght@600;700;800&family=Chakra+Petch:wght@700&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,600&family=Michroma&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Orbitron:wght@700;800&family=Poppins:ital,wght@0,800;1,800&display=swap" rel="stylesheet" /></noscript>
   <style>
     :root {
       --bg-page: #F7F7F5;
@@ -34,7 +36,14 @@
 
     *, *::before, *::after { box-sizing: border-box; }
     @supports (corner-shape: squircle) {
-      *, *::before, *::after { corner-shape: squircle; }
+      .pill, .mobile-btn, .nav-dropdown, .hero-badge, .shopfloor-slot,
+      .prod-card, .prod-thumb, .router-card, .router-visual,
+      .press-card, .press-media, .press-media-tag, .press-media-play, .press-stage-pill,
+      .press-size-badge, .all-sizes-note, .heritage-card,
+      .mode-switch, .mode-btn, .panel, .preset-card, .faq-item,
+      .dock-call, .wa-float, .mob-dock-btn, .fg input, .fg select {
+        corner-shape: squircle;
+      }
     }
     html { scroll-behavior: smooth; }
     body {
@@ -716,7 +725,7 @@
   <!-- 2. CLEAN NAVIGATION -->
   <header class="site-header">
     <div class="container nav-inner">
-      <a href="#top"><img class="nav-logo" src="assets/ap-logo.png" alt="Asian Press Logo" /></a>
+      <a href="#top"><img class="nav-logo" src="assets/ap-logo-sm.png" alt="Asian Press Logo" decoding="async" /></a>
       <ul class="nav-links">
         <li class="nav-item"><a href="#top" class="is-active">Overview</a></li>
         <li class="nav-item">
@@ -764,7 +773,7 @@
           </div>
         </div>
         <div class="shopfloor-slot is-photo">
-          <img src="assets/shopfloor.jpg" alt="Asian Press Tiruchirappalli Workshop Floor — Heidelberg Offset, Komori newkony L-37, and Perle 127" />
+          <img src="assets/shopfloor.jpg" alt="Asian Press Tiruchirappalli Workshop Floor — Heidelberg Offset, Komori newkony L-37, and Perle 127" fetchpriority="high" decoding="async" />
         </div>
       </div>
     </div>
@@ -915,8 +924,8 @@
             data-video-segments="0.00|1.52|1/3 · Feeder;1.52|3.77|2/3 · Feedboard &amp; Register;3.77|5.60|3/3 · Delivery"
             style="background:#18181B;"
           >
-            <img src="assets/presses/perle-127.jpg" alt="perle127 colormetal IKEGAI Single-Colour Offset Press" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.9;" />
-            <video class="press-video" src="assets/presses/perle-127-reel.mp4" loop muted playsinline preload="auto"></video>
+            <img src="assets/presses/perle-127.jpg" alt="perle127 colormetal IKEGAI Single-Colour Offset Press" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.9;" />
+            <video class="press-video" data-src="assets/presses/perle-127-reel.mp4" loop muted playsinline preload="none"></video>
             <span class="press-media-tag">IN-HOUSE</span>
             <span class="press-media-play">▶ HOVER TO PLAY (3 CLIPS)</span>
           </div>
@@ -934,7 +943,7 @@
 
         <article class="press-card">
           <div class="press-media" data-video-card style="background:#18181B;">
-            <img src="assets/presses/perle.jpg" alt="Color Metal PERLE Single-Colour Offset Press" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.9;" />
+            <img src="assets/presses/perle.jpg" alt="Color Metal PERLE Single-Colour Offset Press" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.9;" />
             <span class="press-media-tag">IN-HOUSE</span>
             <span class="press-media-play">▶ HOVER / TAP 3s PREVIEW</span>
           </div>
@@ -954,8 +963,8 @@
             data-video-segments="0.00|2.15|1/4 · Feeder;2.15|5.02|2/4 · Ink Rollers;5.02|6.57|3/4 · Cylinders (Impression);6.57|9.45|4/4 · Delivery"
             style="background:#18181B;"
           >
-            <img src="assets/presses/newkony-l37.jpg" alt="Komori newkony L-37 Single-Colour Offset Press" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.9;" />
-            <video class="press-video" src="assets/presses/newkony-l37-reel.mp4" loop muted playsinline preload="auto"></video>
+            <img src="assets/presses/newkony-l37.jpg" alt="Komori newkony L-37 Single-Colour Offset Press" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.9;" />
+            <video class="press-video" data-src="assets/presses/newkony-l37-reel.mp4" loop muted playsinline preload="none"></video>
             <span class="press-media-tag">IN-HOUSE</span>
             <span class="press-media-play">▶ HOVER TO PLAY (4 CLIPS)</span>
           </div>
@@ -975,8 +984,8 @@
             data-video-segments="0.00|2.12|1/4 · Feeder;2.12|4.75|2/4 · Feedboard &amp; Register;4.75|7.01|3/4 · Cylinders &amp; Rollers;7.01|9.98|4/4 · Delivery"
             style="background:#18181B;"
           >
-            <img src="assets/presses/heidelberg-offset.jpg" alt="HEIDELBERG OFFSET 71 x 102 cm 28 x 40 Single-Colour Press" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%;opacity:0.9;" />
-            <video class="press-video" src="assets/presses/heidelberg-reel.mp4" loop muted playsinline preload="auto"></video>
+            <img src="assets/presses/heidelberg-offset.jpg" alt="HEIDELBERG OFFSET 71 x 102 cm 28 x 40 Single-Colour Press" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%;opacity:0.9;" />
+            <video class="press-video" data-src="assets/presses/heidelberg-reel.mp4" loop muted playsinline preload="none"></video>
             <span class="press-media-tag">IN-HOUSE</span>
             <span class="press-media-play">▶ HOVER TO PLAY (4 CLIPS)</span>
           </div>
@@ -1233,7 +1242,7 @@
       <div class="footer-cols">
         <div>
           <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
-            <img src="assets/ap-logo.png" alt="Asian Press" style="height:46px;width:auto;object-fit:contain;" />
+            <img src="assets/ap-logo-sm.png" alt="Asian Press" loading="lazy" decoding="async" style="height:46px;width:auto;object-fit:contain;" />
             <div>
               <div style="font-weight:700;font-size:15px;">Asian Press</div>
               <div style="font-family:'Newsreader',serif;font-style:italic;font-size:13.5px;color:var(--ap-magenta-soft);">All you need in one place</div>
@@ -1295,6 +1304,16 @@
       });
       const stagePill = getStagePill(card);
       let playing = false;
+      let loaded = false;
+
+      function ensureLoaded() {
+        if (!loaded && !video.getAttribute("src") && video.dataset.src) {
+          loaded = true;
+          video.src = video.dataset.src;
+          video.preload = "auto";
+          video.load();
+        }
+      }
 
       function syncStage() {
         if (!playing) return;
@@ -1314,9 +1333,11 @@
       });
 
       return {
+        ensureLoaded,
         start() {
           playing = true;
           card.classList.add("is-playing");
+          ensureLoaded();
           if (video.readyState >= 2) video.classList.add("is-ready");
           syncStage();
           const p = video.play();
@@ -1334,6 +1355,20 @@
     }
 
     const cardControllers = new Map();
+
+    // Lazy-buffer each video only when its press card nears the viewport (keeps initial page load instant)
+    if ("IntersectionObserver" in window) {
+      const videoObserver = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const ctrl = cardControllers.get(entry.target);
+            if (ctrl && ctrl.ensureLoaded) ctrl.ensureLoaded();
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: "320px 0px" });
+      pressCards.forEach((card) => videoObserver.observe(card));
+    }
 
     function stopCard(card) {
       if (!card) return;
