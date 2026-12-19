@@ -1139,7 +1139,7 @@
               <button type="button" class="preset-card is-active" data-preset="book"><strong>Book / Novel</strong><span>5.5"×8.5" · Paperback</span></button>
               <button type="button" class="preset-card" data-preset="brochure"><strong>Magazine / Brochure</strong><span>A4 · Gloss Colour</span></button>
               <button type="button" class="preset-card" data-preset="register"><strong>Workbook / Register</strong><span>Foolscap · 1-Colour</span></button>
-              <button type="button" class="preset-card" data-preset="guide"><strong>Not Sure — Guide Me</strong><span>We'll suggest paper &amp; size</span></button>
+              <button type="button" class="preset-card" data-preset="guide"><strong>Hassle Free</strong><span>We'll suggest paper &amp; size</span></button>
             </div>
           </div>
 
@@ -1215,7 +1215,10 @@
               <div class="fg"><label for="q-name">Your Name / Business</label><input type="text" id="q-name" placeholder="Name or Company" /></div>
               <div class="fg"><label for="q-phone">10-Digit Phone / WhatsApp</label><input type="tel" id="q-phone" inputmode="tel" placeholder="10-digit mobile number" /></div>
             </div>
-            <div class="fg" style="margin-bottom:10px;"><label for="q-notes">Delivery Location / Deadline (Optional)</label><input type="text" id="q-notes" placeholder="e.g., Trichy delivery, needed by next week" /></div>
+            <div class="row-2">
+              <div class="fg" style="margin-bottom:10px;"><label for="q-notes">Delivery Location (Optional)</label><input type="text" id="q-notes" placeholder="e.g., Tiruchirappalli or Chennai" /></div>
+              <div class="fg" style="margin-bottom:10px;"><label for="q-deadline">Request a Deadline (Optional)</label><input type="text" id="q-deadline" placeholder="Target date (subject to press)" /></div>
+            </div>
           </div>
 
           <p style="margin:2px 0 10px;font-size:12.5px;color:var(--text-secondary);"><strong style="color:var(--ap-indigo);">Payment terms:</strong> 60% after order confirmation (paper stock &amp; make-ready), 40% on delivery date.</p>
@@ -1555,15 +1558,7 @@
       const qtyEl = document.getElementById("q-qty");
       if (mode === "b2b" && Number(qtyEl.value) < 1000) qtyEl.value = 1000;
       if (mode === "d2c" && Number(qtyEl.value) === 1000) qtyEl.value = 250;
-      const qp = new URLSearchParams(window.location.search);
-    if (qp.get("mode") === "b2b") {
-      setMode("b2b");
-    } else if (qp.get("preset") && presets[qp.get("preset")]) {
-      setMode("d2c");
-      applyPreset(qp.get("preset"));
-    } else {
       update();
-    }
     }
 
     function update() {
@@ -1601,9 +1596,11 @@
 
       const nameVal = (document.getElementById("q-name").value || "").trim();
       const phoneVal = (document.getElementById("q-phone").value || "").trim();
-      const notesVal = (document.getElementById("q-notes").value || "").trim();
+      const notesRaw = (document.getElementById("q-notes").value || "").trim();
+      const deadlineVal = (document.getElementById("q-deadline").value || "").trim();
+      const notesVal = [notesRaw, deadlineVal ? "Requested Deadline: " + deadlineVal : ""].filter(Boolean).join(" | ");
       const contactBlock = (nameVal || phoneVal || notesVal)
-        ? `\nName: ${nameVal || "Not provided"} | Phone: ${phoneVal || "Not provided"}${notesVal ? "\nNotes: " + notesVal : ""}`
+        ? `\nName: ${nameVal || "Not provided"} | Phone: ${phoneVal || "Not provided"}${notesVal ? "\nDetails: " + notesVal : ""}`
         : "";
 
       if (mode === "d2c") {
