@@ -294,11 +294,19 @@
     .cheat-table { width: 100%; border-collapse: collapse; background: #FFF; border: 1px solid var(--border); border-radius: var(--sq-md); overflow: hidden; font-size: 13.5px; }
     .cheat-table th, .cheat-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); text-align: left; }
     .cheat-table th { background: var(--bg-apple); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); }
+    @media (max-width: 440px) {
+      .cheat-table { font-size: 11.5px; }
+      .cheat-table th, .cheat-table td { padding: 8px 6px; }
+      .cheat-table th { font-size: 10px; }
+    }
     .wa-float {
       position: fixed; bottom: 18px; right: 18px; z-index: 80;
       background: #16A34A; color: #FFF; border-radius: var(--sq-sm);
       padding: 10px 18px; font-size: 13px; font-weight: 600;
       box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+    }
+    @media (max-width: 600px), (max-height: 480px) {
+      .wa-float { bottom: 12px; right: 12px; padding: 8px 13px; font-size: 12px; }
     }
 
     /* 5. Two Ways to Work With Us (D2C Short-Run vs B2B Offset) */
@@ -624,7 +632,7 @@
     .hidden { display: none !important; }
 
     /* 9. Dark Footer (Lovely Offset Clarity + Craighill Giant Wordmark) */
-    footer { background: #0D0D0F; color: #FFFFFF; padding: 48px 0 28px; }
+    footer { background: #0D0D0F; color: #FFFFFF; padding: 48px 0 82px; }
     .footer-wordmark { font-family: "Newsreader", serif; font-size: clamp(56px, 14vw, 180px); line-height: 0.9; text-align: center; margin-bottom: 32px; }
     .footer-cols { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,0.12); }
     @media (max-width: 780px) { .footer-cols { grid-template-columns: 1fr 1fr; } }
