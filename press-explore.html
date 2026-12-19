@@ -31,6 +31,11 @@
     .utility-bar { background: var(--ap-indigo); color: rgba(255,255,255,0.88); font-size: 12px; padding: 7px 0; }
     .utility-inner { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
     .utility-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; font-weight: 500; }
+    @media (max-width: 640px) {
+      .utility-bar { font-size: clamp(8px, 2.45vw, 10.5px); padding: 5px 0; white-space: nowrap; }
+      .utility-inner { flex-wrap: nowrap; gap: 6px; letter-spacing: -0.015em; }
+      .utility-links { gap: 8px; font-size: clamp(8px, 2.45vw, 10.5px); flex-wrap: nowrap; }
+    }
     .site-header { background: #FFF; border-bottom: 1px solid var(--border); }
     .nav-inner { height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
     .nav-logo { height: 42px; width: auto; object-fit: contain; }

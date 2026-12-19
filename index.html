@@ -65,6 +65,11 @@
       flex-wrap: wrap;
     }
     .utility-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; font-weight: 500; }
+    @media (max-width: 640px) {
+      .utility-bar { font-size: clamp(8px, 2.45vw, 10.5px); padding: 5px 0; white-space: nowrap; }
+      .utility-inner { flex-wrap: nowrap; gap: 6px; letter-spacing: -0.015em; }
+      .utility-links { gap: 8px; font-size: clamp(8px, 2.45vw, 10.5px); flex-wrap: nowrap; }
+    }
 
     /* 2. Clean Main Header (Non-floating, AP Emblem Only) */
     .site-header {
