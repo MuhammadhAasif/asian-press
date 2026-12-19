@@ -12,7 +12,7 @@
 
 ## Customizing Content
 - **Heritage / Established Year / Leadership:** Check `#story` inside `index.html` (`Est. 1996 · 2 Generations`, `Founder (Late): Aboo Abdullah`, `Managing Director: Abdul Rahman`).
-- **Shopfloor Photo:** Replace the `.shopfloor-slot` box inside `index.html` with `<img src="assets/shopfloor.jpg" ... />`.
+- **Shopfloor Photo:** Replace `assets/shopfloor.jpg` directly in `assets/` to swap the Hero pressroom photograph.
 - **Adding Press Reels:** Set `<video class="press-video" src="..." loop muted playsinline preload="auto">` inside `.press-media` and define `start|end|Label;` timestamps in `data-video-segments`.
 
 ## Local Preview & Build
