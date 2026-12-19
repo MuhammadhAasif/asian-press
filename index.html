@@ -1306,12 +1306,14 @@
       let playing = false;
       let loaded = false;
 
-      function ensureLoaded() {
+      function ensureLoaded(mode = "auto") {
         if (!loaded && !video.getAttribute("src") && video.dataset.src) {
           loaded = true;
+          video.preload = mode;
           video.src = video.dataset.src;
-          video.preload = "auto";
           video.load();
+        } else if (mode === "auto" && video.preload !== "auto") {
+          video.preload = "auto";
         }
       }
 
@@ -1337,7 +1339,7 @@
         start() {
           playing = true;
           card.classList.add("is-playing");
-          ensureLoaded();
+          ensureLoaded("auto");
           if (video.readyState >= 2) video.classList.add("is-ready");
           syncStage();
           const p = video.play();
@@ -1356,17 +1358,17 @@
 
     const cardControllers = new Map();
 
-    // Lazy-buffer each video only when its press card nears the viewport (keeps initial page load instant)
+    // Desktop fetches metadata only when near viewport (loads full video strictly on hover); mobile buffers near center
     if ("IntersectionObserver" in window) {
       const videoObserver = new IntersectionObserver((entries, obs) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const ctrl = cardControllers.get(entry.target);
-            if (ctrl && ctrl.ensureLoaded) ctrl.ensureLoaded();
+            if (ctrl && ctrl.ensureLoaded) ctrl.ensureLoaded(isDesktopHover() ? "metadata" : "auto");
             obs.unobserve(entry.target);
           }
         });
-      }, { rootMargin: "320px 0px" });
+      }, { rootMargin: "240px 0px" });
       pressCards.forEach((card) => videoObserver.observe(card));
     }
 
