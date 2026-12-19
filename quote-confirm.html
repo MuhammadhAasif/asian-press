@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Confirm Your Quote Profile | Asian Press</title>
+  <link rel="icon" type="image/png" href="assets/ap-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&family=Newsreader:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #F7F7F5;
+      --bg-pure: #FFFFFF;
+      --bg-apple: #F5F5F7;
+      --bg-ink: #111111;
+      --ap-indigo: #0E0A6B;
+      --ap-magenta: #FF008C;
+      --border: rgba(17, 17, 17, 0.11);
+    }
+    * { box-sizing: border-box; }
+    @supports (corner-shape: squircle) {
+      *, *::before, *::after { corner-shape: squircle; }
+    }
+    body { margin: 0; background: var(--bg-page); color: #111; font-family: "Inter", sans-serif; padding: 28px 16px 56px; }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .back-link { display: inline-block; font-size: 13px; font-weight: 600; color: var(--ap-indigo); text-decoration: none; margin-bottom: 16px; }
+    .dark-confirm {
+      background: var(--bg-ink);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: clamp(24px, 4vw, 36px);
+    }
+    .kicker { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: #F7B7D9; margin-bottom: 6px; }
+    h1 { font-family: "Barlow Condensed", sans-serif; font-size: clamp(32px, 5vw, 44px); text-transform: uppercase; margin: 0 0 8px; }
+    .metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 20px 0 24px; }
+    @media (max-width: 520px) { .metrics { grid-template-columns: 1fr; } }
+    .metric {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .m-label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: rgba(255,255,255,0.6); text-transform: uppercase; }
+    .m-val { font-family: "Barlow Condensed", sans-serif; font-size: 28px; font-weight: 800; margin-top: 3px; }
+    .contact-card {
+      background: #FFFFFF;
+      color: #111;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      margin-top: 18px;
+    }
+    .row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    @media (max-width: 540px) { .row-2 { grid-template-columns: 1fr; } }
+    .fg { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #525257; }
+    input, textarea { width: 100%; background: var(--bg-apple); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 14px; font-family: inherit; }
+    .pill-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .pill {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill-mag { background: var(--ap-magenta); color: #FFF; }
+    .pill-out { background: transparent; border: 1.5px solid var(--ap-indigo); color: var(--ap-indigo); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a href="index.html#quote" class="back-link">← Edit Quote Options</a>
+
+    <div class="dark-confirm">
+      <div class="kicker">Step 2 of 2 · Confirm Your Print Profile</div>
+      <h1>Does This Look Right?</h1>
+      <p style="margin:0;font-size:14px;color:rgba(255,255,255,0.75);">
+        Review the four summary details below, then add your contact info to receive a tailored quotation.
+      </p>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="m-label" id="c-l1">Size / Format</div>
+          <div class="m-val" id="c-v1">—</div>
+        </div>
+        <div class="metric">
+          <div class="m-label" id="c-l2">Printing Method</div>
+          <div class="m-val" id="c-v2">—</div>
+        </div>
+        <div class="metric">
+          <div class="m-label" id="c-l3">Thickness / Spine</div>
+          <div class="m-val" id="c-v3">—</div>
+        </div>
+        <div class="metric">
+          <div class="m-label" id="c-l4">Quantity</div>
+          <div class="m-val" id="c-v4">—</div>
+        </div>
+      </div>
+
+      <p id="c-extra" style="margin:0;font-size:13px;color:rgba(255,255,255,0.8);"></p>
+    </div>
+
+    <form class="contact-card" id="confirm-form">
+      <div class="kicker" style="color:var(--ap-magenta);">Your Details</div>
+      <div class="row-2">
+        <div class="fg"><label for="u-name">Your Name / Company</label><input id="u-name" required placeholder="Name or Business" /></div>
+        <div class="fg"><label for="u-phone">Phone / WhatsApp</label><input id="u-phone" required placeholder="+91 ..." /></div>
+      </div>
+      <div class="fg"><label for="u-notes">Any Extra Notes (Optional)</label><textarea id="u-notes" rows="2" placeholder="Target date, cover finish, or special instructions..."></textarea></div>
+      <div class="pill-row">
+        <button type="submit" class="pill pill-mag">Confirm &amp; Send on WhatsApp</button>
+        <button type="button" class="pill pill-out" id="email-btn">Send via Email Instead</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const raw = sessionStorage.getItem("ap_quote_profile");
+    const profile = raw ? JSON.parse(raw) : {
+      l1: "Finished Size", v1: '5.5"×8.5"',
+      l2: "Printing Slab", v2: "Short-Run (<1k)",
+      l3: "Thickness", v3: "8.0 mm",
+      l4: "Copies", v4: "250",
+      extra: "160 pages · Softcover (Paperback) · English",
+      summary: "Asian Press Inquiry: 250 copies, 160 pages, 5.5x8.5 Softcover."
+    };
+
+    document.getElementById("c-l1").textContent = profile.l1;
+    document.getElementById("c-v1").textContent = profile.v1;
+    document.getElementById("c-l2").textContent = profile.l2;
+    document.getElementById("c-v2").textContent = profile.v2;
+    document.getElementById("c-l3").textContent = profile.l3;
+    document.getElementById("c-v3").textContent = profile.v3;
+    document.getElementById("c-l4").textContent = profile.l4;
+    document.getElementById("c-v4").textContent = profile.v4;
+    document.getElementById("c-extra").textContent = profile.extra;
+
+    function buildMsg() {
+      const name = document.getElementById("u-name").value.trim() || "Not provided";
+      const phone = document.getElementById("u-phone").value.trim() || "Not provided";
+      const notes = document.getElementById("u-notes").value.trim() || "None";
+      return `${profile.summary}\nName: ${name}\nPhone: ${phone}\nNotes: ${notes}`;
+    }
+
+    document.getElementById("confirm-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      window.open("https://wa.me/918925497313?text=" + encodeURIComponent(buildMsg()), "_blank", "noopener");
+    });
+
+    document.getElementById("email-btn").addEventListener("click", () => {
+      window.location.href = "mailto:asiantry2@gmail.com?subject=" + encodeURIComponent("Quote Request — Asian Press") + "&body=" + encodeURIComponent(buildMsg());
+    });
+  </script>
+</body>
+</html>
