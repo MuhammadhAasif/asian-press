@@ -653,13 +653,7 @@
     }
 
     /* Our Story (Clean Two-Generation Editorial Layout) */
-    .heritage-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: clamp(24px, 4vw, 44px);
-      align-items: center;
-    }
-    @media (max-width: 840px) { .heritage-grid { grid-template-columns: 1fr; } }
+    .story-wrap { max-width: 760px; }
     .story-kicker {
       font-size: 12px;
       font-weight: 700;
@@ -679,10 +673,10 @@
     }
     .story-copy {
       color: var(--text-secondary);
-      font-size: 15.5px;
+      font-size: 16px;
       line-height: 1.65;
       margin: 0 0 14px;
-      max-width: 580px;
+      max-width: 680px;
     }
     .story-copy:last-child { margin-bottom: 0; }
 
@@ -1099,22 +1093,15 @@
   <!-- 6B. OUR STORY (ESTABLISHED 1996) -->
   <section class="section section-white" id="story">
     <div class="container">
-      <div class="heritage-grid">
-        <div>
-          <p class="story-kicker">Our Story</p>
-          <h2 class="story-title">Two generations of craft, built in Tiruchirappalli.</h2>
-          <p class="story-copy">
-            Founded by late Aboo Abdullah in 1996 on Kiledhar Street, Tiruchirappalli, Asian Press is now led into its second generation by Managing Director Abdul Rahman — handling every offset run, fold, trim, and binding cleanly in-house.
-          </p>
-          <p class="story-copy">
-            From small short runs to bulk books, publisher magazines, corporate diaries, and monthly calendars, we deliver dependable finished print across India with precision and on-time schedules.
-          </p>
-        </div>
-        <div class="shopfloor-slot" style="min-height:280px;background:var(--bg-ink);color:rgba(255,255,255,0.75);">
-          <span class="kicker" style="color:var(--ap-magenta-soft);">ASIAN PRESS · EST. 1996</span>
-          <strong style="font-size:17px;color:#FFFFFF;">Tiruchirappalli Workshop</strong>
-          <span style="font-size:12px;margin-top:4px;">33/68, Kiledhar Street · 2 Generations</span>
-        </div>
+      <div class="story-wrap">
+        <p class="story-kicker">Our Story</p>
+        <h2 class="story-title">Two generations of craft, built in Tiruchirappalli.</h2>
+        <p class="story-copy">
+          Founded by late Aboo Abdullah in 1996 on Kiledhar Street, Tiruchirappalli, Asian Press is now led into its second generation by Managing Director Abdul Rahman — handling every offset run, fold, trim, and binding cleanly in-house.
+        </p>
+        <p class="story-copy">
+          From small short runs to bulk books, publisher magazines, corporate diaries, and monthly calendars, we deliver dependable finished print across India with precision and on-time schedules.
+        </p>
       </div>
     </div>
   </section>
