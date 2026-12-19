@@ -780,7 +780,7 @@
           <h3>Books &amp; Novels</h3>
           <div class="prod-thumb"><img src="assets/catalog/books.jpg" alt="Asian Press Books and Novels" loading="lazy" /></div>
           <div class="prod-foot">
-            <span class="prod-foot-note">Paperback or hardcover · Trimmed clean</span>
+            <span class="prod-foot-note">Pinned &amp; pasted softbacks · Hardcover</span>
             <a href="#quote" class="pill pill-primary" data-jump-preset="book">Get Quote</a>
           </div>
         </article>
@@ -1149,7 +1149,7 @@
             </div>
             <div class="row-2">
               <div class="fg"><label for="q-colour">Colour</label><select id="q-colour"><option>Single Colour (B&amp;W)</option><option>Full Colour (CMYK)</option><option selected>B&amp;W Inside + Colour Cover</option></select></div>
-              <div class="fg"><label for="q-binding">Binding</label><select id="q-binding"><option>Softcover (Paperback)</option><option>Hardcover (Case Bound)</option><option>Wiro / Spiral</option><option>Center-Pin Booklet</option></select></div>
+              <div class="fg"><label for="q-binding">Binding</label><select id="q-binding"><option>Softback (Pinned, Trimmed &amp; Pasted)</option><option>Hardcover (Case Bound)</option><option>Wiro / Spiral</option><option>Center-Pin Booklet</option></select></div>
             </div>
             <div id="under-moq-box" class="fg" style="background:var(--ap-blush);padding:12px;border-radius:10px;">
               <label for="q-fulfill" style="color:var(--ap-indigo);">Under 1,000 Imp/Plate — Fulfillment</label>
@@ -1204,7 +1204,7 @@
         <div class="faq-item">
           <button type="button" class="faq-q">Is everything printed and bound in-house? <span>+</span></button>
           <p class="faq-a">
-            Yes — single-colour, 4-colour, folding, trimming, softcover, hardcover, and wiro binding are all handled in-house at our Tiruchirappalli press.
+            Yes — single-colour, 4-colour, folding, trimming, pinned &amp; pasted thick-spine softbacks, hardcover, and wiro binding are all handled in-house at our Tiruchirappalli press.
           </p>
         </div>
         <div class="faq-item">
@@ -1239,7 +1239,7 @@
           <p style="font-size:13px;color:rgba(255,255,255,0.72);margin:0;">33/68, Kiledhar Street, Tiruchirappalli - 620 002 · Est. 1996</p>
         </div>
         <div><h4>Products</h4><ul><li>Books &amp; Novels</li><li>Brochures</li><li>Registers</li><li>Diaries</li></ul></div>
-        <div><h4>Capabilities</h4><ul><li>1C &amp; 4C Offset</li><li>Folding &amp; Trimming</li><li>Soft, Hard &amp; Wiro</li><li><a href="press-explore.html" style="text-decoration:underline;opacity:0.85;">Explore the Press Cycle →</a></li></ul></div>
+        <div><h4>Capabilities</h4><ul><li>1C &amp; 4C Offset</li><li>Folding &amp; Trimming</li><li>Pinned Softback, Hard &amp; Wiro</li><li><a href="press-explore.html" style="text-decoration:underline;opacity:0.85;">Explore the Press Cycle →</a></li></ul></div>
         <div><h4>Contact</h4><ul><li><a href="mailto:asiantry2@gmail.com">asiantry2@gmail.com</a></li><li><a href="tel:8925497313">8925497313</a></li><li>Mon–Sat Workshop</li></ul></div>
       </div>
       <div class="footer-bottom">
@@ -1420,10 +1420,10 @@
     // Quote Builder Logic
     let mode = "d2c", advOpen = false;
     const presets = {
-      book: { size: "novel", paper: "80", colour: "B&W Inside + Colour Cover", binding: "Softcover (Paperback)", pages: 160 },
+      book: { size: "novel", paper: "80", colour: "B&W Inside + Colour Cover", binding: "Softback (Pinned, Trimmed & Pasted)", pages: 160 },
       brochure: { size: "a4", paper: "130", colour: "Full Colour (CMYK)", binding: "Center-Pin Booklet", pages: 16 },
-      register: { size: "register", paper: "70", colour: "Single Colour (B&W)", binding: "Softcover (Paperback)", pages: 120 },
-      guide: { size: "novel", paper: "80", colour: "B&W Inside + Colour Cover", binding: "Softcover (Paperback)", pages: 100 }
+      register: { size: "register", paper: "70", colour: "Single Colour (B&W)", binding: "Softback (Pinned, Trimmed & Pasted)", pages: 120 },
+      guide: { size: "novel", paper: "80", colour: "B&W Inside + Colour Cover", binding: "Softback (Pinned, Trimmed & Pasted)", pages: 100 }
     };
 
     const d2cMap = {
