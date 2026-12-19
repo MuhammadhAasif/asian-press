@@ -27,8 +27,8 @@
       --text-secondary: #525257;
       --text-muted: #76767C;
       --border: rgba(17, 17, 17, 0.11);
-      --max-w: 1260px;
-      --gutter: clamp(16px, 3vw, 36px);
+      --max-w: clamp(1200px, 76vw, 1840px);
+      --gutter: clamp(16px, 3vw, 56px);
       --sq-xs: 8px;
       --sq-sm: 12px;
       --sq-md: 16px;
@@ -51,14 +51,17 @@
       background: var(--bg-page);
       color: var(--text-primary);
       font-family: "Inter", -apple-system, sans-serif;
-      font-size: 15px;
+      font-size: clamp(14.5px, 0.16vw + 13px, 18px);
       line-height: 1.55;
       overflow-x: clip;
     }
-    #paths, #presses, #story, #quote, #faq, footer {
-      content-visibility: auto;
-      contain-intrinsic-size: auto 560px;
-    }
+    #paths, #presses, #story, #quote, #faq, footer { content-visibility: auto; }
+    #paths { contain-intrinsic-size: auto 460px; }
+    #presses { contain-intrinsic-size: auto 980px; }
+    #story { contain-intrinsic-size: auto 320px; }
+    #quote { contain-intrinsic-size: auto 840px; }
+    #faq { contain-intrinsic-size: auto 520px; }
+    footer { contain-intrinsic-size: auto 440px; }
     a { color: inherit; text-decoration: none; }
     img { max-width: 100%; display: block; }
     .container { max-width: var(--max-w); margin: 0 auto; padding: 0 var(--gutter); }
@@ -104,7 +107,7 @@
       position: absolute; top: 100%; left: -12px; min-width: 220px; background: #FFF;
       border: 1px solid var(--border); border-radius: var(--sq-md); padding: 12px;
       box-shadow: 0 18px 40px rgba(17,17,17,0.12); opacity: 0; visibility: hidden;
-      transform: translateY(6px); transition: all 0.18s ease; z-index: 100;
+      transform: translateY(6px); transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s ease; z-index: 100;
     }
     .nav-item:hover .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
     .nav-dropdown a { display: block; padding: 7px 10px; border-radius: var(--sq-xs); font-size: 13px; }
@@ -146,7 +149,7 @@
       flex-shrink: 0;
       cursor: pointer;
       border: 1.5px solid transparent;
-      transition: all 0.18s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s ease;
     }
     .pill-primary { background: var(--ap-indigo); color: #FFF; border-color: var(--ap-indigo); }
     .pill-primary:hover { background: var(--ap-magenta); border-color: var(--ap-magenta); }
@@ -233,6 +236,7 @@
       padding: 0;
       min-height: 0;
       aspect-ratio: 4 / 3;
+      max-height: 520px;
       overflow: hidden;
       border: 1px solid var(--border);
       background: #18181B;
@@ -263,7 +267,8 @@
       border-radius: var(--sq-lg);
       overflow: hidden;
       aspect-ratio: 4 / 3.8;
-      min-height: 310px;
+      min-height: 300px;
+      max-height: 440px;
       background: #18181B;
       border: 1px solid var(--border);
       text-decoration: none;
@@ -457,6 +462,7 @@
     .press-media {
       position: relative;
       aspect-ratio: 16 / 9;
+      max-height: 460px;
       background: #18181B;
       color: rgba(255, 255, 255, 0.78);
       display: flex;
@@ -466,6 +472,7 @@
       cursor: pointer;
       overflow: hidden;
     }
+    .press-video { transform: translateZ(0); }
     .press-media-tag {
       position: absolute;
       top: 12px;
@@ -709,7 +716,7 @@
     .mode-switch { display: inline-flex; background: #E7E7E4; padding: 4px; border-radius: var(--sq-md); gap: 4px; flex-wrap: wrap; }
     .mode-btn { border: none; background: transparent; padding: 8px 16px; border-radius: var(--sq-sm); font-size: 13px; font-weight: 600; cursor: pointer; color: #525257; }
     .mode-btn.is-active { background: var(--ap-indigo); color: #FFF; }
-    .quote-wrap { max-width: 780px; margin-top: 22px; }
+    .quote-wrap { max-width: clamp(760px, 56vw, 1040px); margin-top: 22px; }
     .panel { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--sq-lg); padding: 24px; }
     .preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
     @media (max-width: 720px) { .preset-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -1229,7 +1236,7 @@
 
   <!-- 8. QUICK FAQ -->
   <section class="section section-white" id="faq">
-    <div class="container" style="max-width:860px;">
+    <div class="container" style="max-width:clamp(760px, 56vw, 1060px);">
       <div class="kicker">Quick Answers</div>
       <h2 class="h2-serif">Everything else you need to know.</h2>
       <div class="faq-list">
@@ -1460,12 +1467,16 @@
       });
     });
 
+    let mobileScrollTimer = null;
     window.addEventListener("scroll", () => {
-      if (isDesktopHover() || mobileScrollRaf) return;
-      mobileScrollRaf = requestAnimationFrame(() => {
-        mobileScrollRaf = null;
-        updateMobileCenterPlay();
-      });
+      if (isDesktopHover()) return;
+      if (!mobileScrollRaf) {
+        mobileScrollRaf = requestAnimationFrame(() => {
+          mobileScrollRaf = null;
+          clearTimeout(mobileScrollTimer);
+          mobileScrollTimer = setTimeout(updateMobileCenterPlay, 140);
+        });
+      }
     }, { passive: true });
 
     window.addEventListener("resize", () => {
