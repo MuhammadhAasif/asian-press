@@ -37,9 +37,9 @@
     *, *::before, *::after { box-sizing: border-box; }
     @supports (corner-shape: squircle) {
       .pill, .mobile-btn, .nav-dropdown, .hero-badge, .shopfloor-slot,
-      .prod-card, .prod-thumb, .router-card, .router-visual,
+      .prod-card, .router-card, .router-visual,
       .press-card, .press-media, .press-media-tag, .press-media-play, .press-stage-pill,
-      .press-size-badge, .all-sizes-note, .heritage-card,
+      .press-size-badge, .all-sizes-note,
       .mode-switch, .mode-btn, .panel, .preset-card, .faq-item,
       .dock-call, .wa-float, .mob-dock-btn, .fg input, .fg select {
         corner-shape: squircle;
@@ -253,35 +253,76 @@
     @media (max-width: 900px) { .products-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 580px) { .products-grid { grid-template-columns: 1fr; } }
     .prod-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: var(--sq-lg);
-      padding: 22px;
+      position: relative;
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 360px;
-      transition: border-color 0.2s ease;
-    }
-    .prod-card:hover { border-color: var(--ap-magenta); }
-    .prod-thumb {
-      flex: 1;
-      aspect-ratio: 4 / 3;
-      background: #E7E7E4;
-      border-radius: var(--sq-md);
+      align-items: flex-end;
+      border-radius: var(--sq-lg);
       overflow: hidden;
+      aspect-ratio: 4 / 3.8;
+      min-height: 310px;
+      background: #18181B;
+      border: 1px solid var(--border);
+      text-decoration: none;
     }
-    .prod-thumb img {
+    .prod-card > img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.38s ease;
     }
-    .prod-card h3 { margin: 0 0 4px; font-size: 21px; letter-spacing: -0.02em; }
-    .prod-card p { margin: 0; font-size: 13.5px; color: var(--text-secondary); }
-    .prod-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .prod-foot-note { font-size: 12px; line-height: 1.35; color: var(--text-muted); }
+    .prod-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(14, 14, 18, 0.88) 0%, rgba(14, 14, 18, 0.42) 44%, rgba(14, 14, 18, 0.04) 76%);
+      pointer-events: none;
+    }
+    .prod-overlay {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      color: #FFFFFF;
+    }
+    .prod-card h3 {
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(23px, 2.2vw, 28px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin: 0 0 5px;
+    }
+    .prod-sub {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.35;
+      color: rgba(255, 255, 255, 0.84);
+    }
+    .prod-arrow {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: #111111;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 600;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .prod-card:hover > img { transform: scale(1.03); }
+    .prod-card:hover .prod-arrow { transform: translateX(2px) scale(1.05); }
 
     /* 3-Tier Print Method Router (from 1stimpression.in) */
     .router-grid {
@@ -609,37 +650,39 @@
       flex-wrap: wrap;
     }
 
-    /* Heritage & Leadership Section (Established Year, Founder, MD, Vision) */
+    /* Our Story (Clean Two-Generation Editorial Layout) */
     .heritage-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 28px;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: clamp(24px, 4vw, 44px);
       align-items: center;
     }
     @media (max-width: 840px) { .heritage-grid { grid-template-columns: 1fr; } }
-    .heritage-cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 18px;
-    }
-    @media (max-width: 640px) { .heritage-cards { grid-template-columns: 1fr; } }
-    .heritage-card {
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      border-radius: var(--sq-md);
-      padding: 16px;
-    }
-    .heritage-card small {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 600;
+    .story-kicker {
+      font-size: 12px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--text-muted);
-      margin-bottom: 4px;
+      letter-spacing: 0.08em;
+      color: var(--ap-indigo);
+      margin: 0 0 12px;
     }
-    .heritage-card strong { font-size: 15px; color: var(--text-primary); }
+    .story-title {
+      font-family: "Newsreader", Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(32px, 4.2vw, 48px);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin: 0 0 18px;
+    }
+    .story-copy {
+      color: var(--text-secondary);
+      font-size: 15.5px;
+      line-height: 1.65;
+      margin: 0 0 14px;
+      max-width: 580px;
+    }
+    .story-copy:last-child { margin-bottom: 0; }
 
     /* 7. FAQ Accordion (Lovely Offset Style Plain-English Clarity) */
     .faq-list { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
@@ -737,10 +780,12 @@
           </div>
         </li>
         <li class="nav-item">
-          <a href="#products">Bindery ▾</a>
+          <a href="#products">Products ▾</a>
           <div class="nav-dropdown">
-            <a href="#products">Pinned Softback, Hard &amp; Wiro</a>
-            <a href="#products">Books, Magazines &amp; Diaries</a>
+            <a href="book-printing.html">Book Printing</a>
+            <a href="diary.html">Diaries &amp; Planners</a>
+            <a href="commercial-products.html">Magazines &amp; Commercial</a>
+            <a href="calendars.html">Monthly Calendars</a>
           </div>
         </li>
         <li class="nav-item"><a href="#faq">FAQ</a></li>
@@ -754,7 +799,10 @@
     <div class="mobile-drawer" id="mob-drawer">
       <a href="#top">Overview</a>
       <a href="press-explore.html">Explore the Press (Cycle)</a>
-      <a href="#products">Bindery &amp; Products</a>
+      <a href="book-printing.html">Book Printing</a>
+      <a href="diary.html">Diaries &amp; Planners</a>
+      <a href="commercial-products.html">Magazines &amp; Commercial</a>
+      <a href="calendars.html">Monthly Calendars</a>
       <a href="#faq">Quick Answers (FAQ)</a>
       <a href="#story">About</a>
       <a href="#quote">Get Quote</a>
@@ -779,65 +827,77 @@
     </div>
   </section>
 
-  <!-- 4. WHAT WE MANUFACTURE (SIMPLE RESULT CARDS) -->
+  <!-- 4. WHAT WE MANUFACTURE (IMAGE OVERLAY RESULT CARDS) -->
   <section class="section" id="products">
     <div class="container">
       <div class="kicker">What We Make</div>
-      <h2 class="h2-serif">Books, magazines, diaries &amp; commercial print.</h2>
+      <h2 class="h2-serif">Books, magazines, diaries &amp; monthly calendars.</h2>
       <div class="products-grid">
-        <article class="prod-card">
-          <h3>Books &amp; Novels</h3>
-          <div class="prod-thumb"><img src="assets/catalog/books.jpg" alt="Asian Press Books and Novels" loading="lazy" /></div>
-          <div class="prod-foot">
-            <span class="prod-foot-note">Pinned &amp; pasted softbacks · Hardcover</span>
-            <a href="#quote" class="pill pill-primary" data-jump-preset="book">Get Quote</a>
+        <a class="prod-card" href="book-printing.html">
+          <img src="assets/catalog/books.jpg" alt="Asian Press Book Printing" loading="lazy" decoding="async" />
+          <div class="prod-overlay">
+            <div>
+              <h3>Book printing</h3>
+              <p class="prod-sub">Novels, textbooks &amp; pasted softbacks</p>
+            </div>
+            <span class="prod-arrow" aria-hidden="true">→</span>
           </div>
-        </article>
+        </a>
 
-        <article class="prod-card">
-          <h3>Magazines &amp; Brochures</h3>
-          <div class="prod-thumb"><img src="assets/catalog/brochures.jpg" alt="Asian Press Magazines and Brochures" loading="lazy" /></div>
-          <div class="prod-foot">
-            <span class="prod-foot-note">Publisher issues, catalogs &amp; folded print</span>
-            <a href="#quote" class="pill pill-primary" data-jump-preset="brochure">Get Quote</a>
+        <a class="prod-card" href="diary.html">
+          <img src="assets/catalog/planners.jpg" alt="Asian Press Diaries and Planners" loading="lazy" decoding="async" />
+          <div class="prod-overlay">
+            <div>
+              <h3>Diaries &amp; planners</h3>
+              <p class="prod-sub">Corporate, academic, dated</p>
+            </div>
+            <span class="prod-arrow" aria-hidden="true">→</span>
           </div>
-        </article>
+        </a>
 
-        <article class="prod-card">
-          <h3>Workbooks &amp; Registers</h3>
-          <div class="prod-thumb"><img src="assets/catalog/workbooks.jpg" alt="Asian Press Workbooks and Registers" loading="lazy" /></div>
-          <div class="prod-foot">
-            <span class="prod-foot-note">Built for schools &amp; institutions</span>
-            <a href="#quote" class="pill pill-primary" data-jump-preset="register">Get Quote</a>
+        <a class="prod-card" href="commercial-products.html">
+          <img src="assets/catalog/brochures.jpg" alt="Asian Press Magazines and Commercial Print" loading="lazy" decoding="async" />
+          <div class="prod-overlay">
+            <div>
+              <h3>Commercial print</h3>
+              <p class="prod-sub">Magazines, brochures &amp; catalogs</p>
+            </div>
+            <span class="prod-arrow" aria-hidden="true">→</span>
           </div>
-        </article>
+        </a>
 
-        <article class="prod-card">
-          <h3>Diaries &amp; Planners</h3>
-          <div class="prod-thumb"><img src="assets/catalog/planners.jpg" alt="Asian Press Diaries and Planners" loading="lazy" /></div>
-          <div class="prod-foot">
-            <span class="prod-foot-note">360° wire-O or case bound</span>
-            <a href="#quote" class="pill pill-primary" data-jump-preset="book">Get Quote</a>
+        <a class="prod-card" href="calendars.html">
+          <img src="assets/catalog/calendars.jpg" alt="Asian Press Monthly Wall Calendars" loading="lazy" decoding="async" />
+          <div class="prod-overlay">
+            <div>
+              <h3>Monthly calendars</h3>
+              <p class="prod-sub">Single-sheet &amp; 12-leaf wall editions</p>
+            </div>
+            <span class="prod-arrow" aria-hidden="true">→</span>
           </div>
-        </article>
+        </a>
 
-        <article class="prod-card">
-          <h3>Any Language</h3>
-          <div class="prod-thumb"><img src="assets/catalog/multilingual.jpg" alt="Asian Press Any Language Editions" loading="lazy" /></div>
-          <div class="prod-foot">
-            <span class="prod-foot-note">Text &amp; illustrations printed crisp</span>
-            <a href="#quote" class="pill pill-primary" data-jump-preset="book">Get Quote</a>
+        <a class="prod-card" href="book-printing.html#workbooks">
+          <img src="assets/catalog/workbooks.jpg" alt="Asian Press Workbooks and Registers" loading="lazy" decoding="async" />
+          <div class="prod-overlay">
+            <div>
+              <h3>Workbooks &amp; registers</h3>
+              <p class="prod-sub">Schools, institutions &amp; ledgers</p>
+            </div>
+            <span class="prod-arrow" aria-hidden="true">→</span>
           </div>
-        </article>
+        </a>
 
-        <article class="prod-card">
-          <h3>Commercial Print</h3>
-          <div class="prod-thumb"><img src="assets/catalog/trade-sheets.jpg" alt="Asian Press Commercial Offset Sheets" loading="lazy" /></div>
-          <div class="prod-foot">
-            <span class="prod-foot-note">Agency &amp; bulk publisher runs</span>
-            <a href="#quote" class="pill pill-outline" data-jump-mode="b2b">Get Quote</a>
+        <a class="prod-card" href="book-printing.html#languages">
+          <img src="assets/catalog/multilingual.jpg" alt="Asian Press Multilingual Print" loading="lazy" decoding="async" />
+          <div class="prod-overlay">
+            <div>
+              <h3>Any language print</h3>
+              <p class="prod-sub">Tamil, English, Hindi &amp; Arabic</p>
+            </div>
+            <span class="prod-arrow" aria-hidden="true">→</span>
           </div>
-        </article>
+        </a>
       </div>
     </div>
   </section>
@@ -1039,30 +1099,19 @@
     <div class="container">
       <div class="heritage-grid">
         <div>
-          <span class="hero-badge" style="margin-bottom:10px;">SINCE 1996 · 2 GENERATIONS · TIRUCHIRAPPALLI</span>
-          <h2 class="h2-serif">Making books &amp; print in-house since 1996.</h2>
-          <p style="color:var(--text-secondary);font-size:15.5px;line-height:1.65;margin:0 0 12px;">
-            Built for publishers, schools, businesses &amp; agencies who simply want clean, on-time finished print.
+          <p class="story-kicker">Our Story</p>
+          <h2 class="story-title">Two generations of craft, built in Tiruchirappalli.</h2>
+          <p class="story-copy">
+            Founded by late Aboo Abdullah in 1996 on Kiledhar Street, Tiruchirappalli, Asian Press is now led into its second generation by Managing Director Abdul Rahman — handling every offset run, fold, trim, and binding cleanly in-house.
           </p>
-          <div class="heritage-cards">
-            <div class="heritage-card">
-              <small>Established</small>
-              <strong>1996</strong>
-            </div>
-            <div class="heritage-card">
-              <small>Founder (Late)</small>
-              <strong>Aboo Abdullah</strong>
-            </div>
-            <div class="heritage-card">
-              <small>Managing Director</small>
-              <strong>Abdul Rahman</strong>
-            </div>
-          </div>
+          <p class="story-copy">
+            From small short runs to bulk books, publisher magazines, corporate diaries, and monthly calendars, we deliver dependable finished print across India with precision and on-time schedules.
+          </p>
         </div>
         <div class="shopfloor-slot" style="min-height:280px;background:var(--bg-ink);color:rgba(255,255,255,0.75);">
           <span class="kicker" style="color:var(--ap-magenta-soft);">ASIAN PRESS · EST. 1996</span>
           <strong style="font-size:17px;color:#FFFFFF;">Tiruchirappalli Workshop</strong>
-          <span style="font-size:12px;margin-top:4px;">33/68, Kiledhar Street · Since 1996</span>
+          <span style="font-size:12px;margin-top:4px;">33/68, Kiledhar Street · 2 Generations</span>
         </div>
       </div>
     </div>
@@ -1250,7 +1299,7 @@
           </div>
           <p style="font-size:13px;color:rgba(255,255,255,0.72);margin:0;">33/68, Kiledhar Street, Tiruchirappalli - 620 002 · Est. 1996</p>
         </div>
-        <div><h4>Products</h4><ul><li>Books &amp; Novels</li><li>Publisher Magazines</li><li>Brochures &amp; Diaries</li><li>Workbooks &amp; Registers</li></ul></div>
+        <div><h4>Products</h4><ul><li><a href="book-printing.html">Book Printing</a></li><li><a href="diary.html">Diaries &amp; Planners</a></li><li><a href="commercial-products.html">Commercial Print</a></li><li><a href="calendars.html">Monthly Calendars</a></li></ul></div>
         <div><h4>Capabilities</h4><ul><li>1C &amp; 4C Offset</li><li>Folding &amp; Trimming</li><li>Pinned Softback, Hard &amp; Wiro</li><li><a href="press-explore.html" style="text-decoration:underline;opacity:0.85;">Explore the Press Cycle →</a></li></ul></div>
         <div><h4>Contact</h4><ul><li><a href="mailto:asiantry2@gmail.com">asiantry2@gmail.com</a></li><li><a href="tel:8925497313">8925497313</a></li><li>Mon–Sat Workshop</li></ul></div>
       </div>
@@ -1463,6 +1512,8 @@
       book: { size: "novel", paper: "80", colour: "B&W Inside + Colour Cover", binding: "Softback (Pinned, Trimmed & Pasted)", pages: 160 },
       brochure: { size: "a4", paper: "130", colour: "Full Colour (CMYK)", binding: "Center-Pin Booklet", pages: 16 },
       register: { size: "register", paper: "70", colour: "Single Colour (B&W)", binding: "Softback (Pinned, Trimmed & Pasted)", pages: 120 },
+      diary: { size: "novel", paper: "80", colour: "B&W Inside + Colour Cover", binding: "Hardcover (Case Bound)", pages: 200 },
+      calendar: { size: "a4", paper: "130", colour: "Full Colour (CMYK)", binding: "Wiro / Spiral", pages: 12 },
       guide: { size: "novel", paper: "80", colour: "B&W Inside + Colour Cover", binding: "Softback (Pinned, Trimmed & Pasted)", pages: 100 }
     };
 
@@ -1482,7 +1533,15 @@
       document.getElementById("q-colour").value = p.colour;
       document.getElementById("q-binding").value = p.binding;
       document.getElementById("q-pages").value = p.pages;
+      const qp = new URLSearchParams(window.location.search);
+    if (qp.get("mode") === "b2b") {
+      setMode("b2b");
+    } else if (qp.get("preset") && presets[qp.get("preset")]) {
+      setMode("d2c");
+      applyPreset(qp.get("preset"));
+    } else {
       update();
+    }
     }
 
     function setMode(next) {
@@ -1496,7 +1555,15 @@
       const qtyEl = document.getElementById("q-qty");
       if (mode === "b2b" && Number(qtyEl.value) < 1000) qtyEl.value = 1000;
       if (mode === "d2c" && Number(qtyEl.value) === 1000) qtyEl.value = 250;
+      const qp = new URLSearchParams(window.location.search);
+    if (qp.get("mode") === "b2b") {
+      setMode("b2b");
+    } else if (qp.get("preset") && presets[qp.get("preset")]) {
+      setMode("d2c");
+      applyPreset(qp.get("preset"));
+    } else {
       update();
+    }
     }
 
     function update() {
@@ -1603,7 +1670,15 @@
       sessionStorage.setItem("ap_quote_profile", JSON.stringify(profile));
       window.location.href = "quote-confirm.html";
     });
-    update();
+    const qp = new URLSearchParams(window.location.search);
+    if (qp.get("mode") === "b2b") {
+      setMode("b2b");
+    } else if (qp.get("preset") && presets[qp.get("preset")]) {
+      setMode("d2c");
+      applyPreset(qp.get("preset"));
+    } else {
+      update();
+    }
   </script>
 </body>
 </html>
