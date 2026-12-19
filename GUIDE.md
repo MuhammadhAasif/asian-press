@@ -8,12 +8,12 @@
 ## Media Assets
 - `assets/ap-logo.png` — Unclipped high-resolution Asian Press monogram emblem.
 - `assets/catalog/` — Product category photography (`books.jpg`, `brochures.jpg`, `workbooks.jpg`, `planners.jpg`, `multilingual.jpg`, `trade-sheets.jpg`).
-- `assets/presses/` — Real machine photos (`perle-127.jpg`, `perle.jpg`, `newkony-l37.jpg`, `heidelberg-offset.jpg`) and full-HD muted `.mp4` preview clips (`p127-*.mp4`, `clip-*.mp4`, `hd-*.mp4`).
+- `assets/presses/` — Real machine photos (`perle-127.jpg`, `perle.jpg`, `newkony-l37.jpg`, `heidelberg-offset.jpg`) and seamless `720p` muted `.mp4` reels (`perle-127-reel.mp4`, `newkony-l37-reel.mp4`, `heidelberg-reel.mp4`).
 
 ## Customizing Content
-- **Heritage / Established Year / Leadership:** Search for `EST. [YEAR]` and `#story` inside `index.html` to plug in exact founding year, founder name, and Managing Director / Proprietor name.
+- **Heritage / Established Year / Leadership:** Check `#story` inside `index.html` (`Est. 1996`, `1st Gen Founder: Aboo Abdullah`, `2nd Gen Managing Director: Abdul Rahman`).
 - **Shopfloor Photo:** Replace the `.shopfloor-slot` box inside `index.html` with `<img src="assets/shopfloor.jpg" ... />`.
-- **Adding Press Videos / Adjusting Clip Speed:** Add comma-separated `.mp4` paths to `data-video-playlist`, step titles to `data-video-labels`, and playback multipliers to `data-video-speeds`.
+- **Adding Press Reels:** Set `<video class="press-video" src="..." loop muted playsinline preload="auto">` inside `.press-media` and define `start|end|Label;` timestamps in `data-video-segments`.
 
 ## Local Preview & Build
 ```bash
