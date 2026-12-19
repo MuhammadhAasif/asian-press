@@ -11,7 +11,7 @@
 - `assets/presses/` — Real machine photos (`perle-127.jpg`, `perle.jpg`, `newkony-l37.jpg`, `heidelberg-offset.jpg`) and seamless `720p` muted `.mp4` reels (`perle-127-reel.mp4`, `newkony-l37-reel.mp4`, `heidelberg-reel.mp4`).
 
 ## Customizing Content
-- **Heritage / Established Year / Leadership:** Check `#story` inside `index.html` (`Est. 1996`, `1st Gen Founder: Aboo Abdullah`, `2nd Gen Managing Director: Abdul Rahman`).
+- **Heritage / Established Year / Leadership:** Check `#story` inside `index.html` (`Est. 1996`, `1st Gen Founder: Late Aboo Abdullah`, `2nd Gen Managing Director: Abdul Rahman`).
 - **Shopfloor Photo:** Replace the `.shopfloor-slot` box inside `index.html` with `<img src="assets/shopfloor.jpg" ... />`.
 - **Adding Press Reels:** Set `<video class="press-video" src="..." loop muted playsinline preload="auto">` inside `.press-media` and define `start|end|Label;` timestamps in `data-video-segments`.
 
