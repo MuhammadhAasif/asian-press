@@ -283,9 +283,25 @@
       gap: 14px;
     }
     .router-card.is-dark { background: var(--bg-ink); color: #FFF; }
-    .router-card h3 { font-family: "Barlow Condensed", sans-serif; font-size: 28px; text-transform: uppercase; margin: 0; }
-    .router-card ul { margin: 0; padding-left: 18px; font-size: 13.5px; line-height: 1.65; color: var(--text-secondary); }
-    .router-card.is-dark ul { color: rgba(255,255,255,0.8); }
+    .router-card h3 { font-family: "Barlow Condensed", sans-serif; font-size: 26px; text-transform: uppercase; margin: 0; }
+    .router-visual {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--sq-md);
+      height: 124px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      margin-bottom: 4px;
+    }
+    .router-card.is-dark .router-visual {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    .router-visual svg { width: 100%; max-width: 190px; height: 96px; display: block; }
+    .router-desc { margin: 4px 0 0; font-size: 14px; color: var(--text-secondary); }
+    .router-card.is-dark .router-desc { color: rgba(255,255,255,0.78); }
 
     /* Compact GSM & Capacity Cheat-Sheet Tabs */
     .tab-row { display: inline-flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
@@ -646,11 +662,10 @@
   <!-- 1. TOP UTILITY BAR -->
   <div class="utility-bar">
     <div class="container utility-inner">
-      <span>Tiruchirappalli, India · Offset Printing &amp; Book Bindery</span>
+      <span>EST. 1996 · TIRUCHIRAPPALLI · ALL IN-HOUSE PRINTING &amp; BINDING</span>
       <div class="utility-links">
-        <span>Ph: 0431-2700888</span>
-        <span>Cell: +91 89254 97313</span>
-        <span>asiantry2@gmail.com</span>
+        <a href="tel:8925497313">8925497313</a>
+        <a href="mailto:asiantry2@gmail.com">asiantry2@gmail.com</a>
       </div>
     </div>
   </div>
@@ -699,12 +714,8 @@
     <div class="container">
       <div class="hero-grid">
         <div>
-          <span class="hero-badge">EST. [YEAR] · TIRUCHIRAPPALLI · ALL IN-HOUSE PRINTING &amp; BINDING</span>
           <h1>Print that's made, not just ordered.</h1>
-          <p style="font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:22px;color:var(--ap-indigo);margin:0 0 12px;">All you need in one place.</p>
-          <p>
-            From books, brochures, and workbooks in any language to full-scale commercial offset runs — all handled cleanly under one roof.
-          </p>
+          <p style="font-family:'Newsreader',Georgia,serif;font-style:italic;font-size:22px;color:var(--ap-indigo);margin:0 0 24px;">All you need in one place.</p>
           <div class="hero-btns">
             <a href="#quote" class="pill pill-primary">Request a Quote</a>
             <a href="press-explore.html" class="pill pill-outline">Explore the Press</a>
@@ -718,24 +729,21 @@
       </div>
 
       <div class="kpi-bar">
-        <div class="kpi-item"><strong>1C &amp; 4C Offset</strong><span>Single-colour &amp; full CMYK printing</span></div>
-        <div class="kpi-item"><strong>1,000 Imp MOQ</strong><span>Per plate (includes plate + makeready)</span></div>
-        <div class="kpi-item"><strong>All Bindings</strong><span>Softcover, Hardcover, Wiro &amp; Center-Pin</span></div>
+        <div class="kpi-item"><strong>Since 1996</strong><span>Trusted print &amp; bindery in Tiruchirappalli</span></div>
+        <div class="kpi-item"><strong>100% In-House</strong><span>All printing &amp; binding under one roof</span></div>
+        <div class="kpi-item"><strong>Ready Results</strong><span>Books, brochures, diaries &amp; registers</span></div>
       </div>
     </div>
   </section>
 
-  <!-- 4. WHAT WE MANUFACTURE (SIMPLE D2C CARDS) -->
+  <!-- 4. WHAT WE MANUFACTURE (SIMPLE RESULT CARDS) -->
   <section class="section" id="products">
     <div class="container">
       <div class="kicker">What We Make</div>
-      <h2 class="h2-serif">From single-colour books to full-colour catalogs.</h2>
+      <h2 class="h2-serif">Books, brochures, diaries &amp; commercial print.</h2>
       <div class="products-grid">
         <article class="prod-card">
-          <div>
-            <h3>Books &amp; Novels</h3>
-            <p>Black &amp; white inside with a colour cover.</p>
-          </div>
+          <h3>Books &amp; Novels</h3>
           <div class="prod-thumb"><img src="assets/catalog/books.jpg" alt="Asian Press Books and Novels" loading="lazy" /></div>
           <div class="prod-foot">
             <span class="prod-foot-note">Paperback or hardcover · Trimmed clean</span>
@@ -744,10 +752,7 @@
         </article>
 
         <article class="prod-card">
-          <div>
-            <h3>Brochures &amp; Catalogs</h3>
-            <p>Full-colour printing on smooth gloss or matte paper.</p>
-          </div>
+          <h3>Brochures &amp; Catalogs</h3>
           <div class="prod-thumb"><img src="assets/catalog/brochures.jpg" alt="Asian Press Brochures and Catalogs" loading="lazy" /></div>
           <div class="prod-foot">
             <span class="prod-foot-note">Folded or center-pinned</span>
@@ -756,10 +761,7 @@
         </article>
 
         <article class="prod-card">
-          <div>
-            <h3>Workbooks &amp; Registers</h3>
-            <p>Academic books, ruled ledgers &amp; exam booklets.</p>
-          </div>
+          <h3>Workbooks &amp; Registers</h3>
           <div class="prod-thumb"><img src="assets/catalog/workbooks.jpg" alt="Asian Press Workbooks and Registers" loading="lazy" /></div>
           <div class="prod-foot">
             <span class="prod-foot-note">Built for schools &amp; institutions</span>
@@ -768,10 +770,7 @@
         </article>
 
         <article class="prod-card">
-          <div>
-            <h3>Diaries &amp; Planners</h3>
-            <p>Lay-flat wiro, spiral &amp; hardbound editions.</p>
-          </div>
+          <h3>Diaries &amp; Planners</h3>
           <div class="prod-thumb"><img src="assets/catalog/planners.jpg" alt="Asian Press Diaries and Planners" loading="lazy" /></div>
           <div class="prod-foot">
             <span class="prod-foot-note">360° wire-O or case bound</span>
@@ -780,10 +779,7 @@
         </article>
 
         <article class="prod-card">
-          <div>
-            <h3>Any Language Editions</h3>
-            <p>Tamil, English, Hindi, Arabic &amp; bilingual books.</p>
-          </div>
+          <h3>Any Language Editions</h3>
           <div class="prod-thumb"><img src="assets/catalog/multilingual.jpg" alt="Asian Press Any Language Editions" loading="lazy" /></div>
           <div class="prod-foot">
             <span class="prod-foot-note">Text &amp; illustrations printed crisp</span>
@@ -792,13 +788,10 @@
         </article>
 
         <article class="prod-card">
-          <div>
-            <h3>Trade Press Runs (B2B)</h3>
-            <p>Demy, Double Demy &amp; Double Cap sheet printing.</p>
-          </div>
+          <h3>Commercial Print Runs</h3>
           <div class="prod-thumb"><img src="assets/catalog/trade-sheets.jpg" alt="Asian Press Commercial Offset Sheets" loading="lazy" /></div>
           <div class="prod-foot">
-            <span class="prod-foot-note">1,000+ imp/plate offset runs</span>
+            <span class="prod-foot-note">Agency &amp; bulk publisher runs</span>
             <a href="#quote" class="pill pill-outline" data-jump-mode="b2b">Get Quote</a>
           </div>
         </article>
@@ -806,61 +799,81 @@
     </div>
   </section>
 
-  <!-- 5. 3-TIER PRINT METHOD ROUTER (FROM 1ST IMPRESSION) -->
+  <!-- 5. PICTORIAL RESULT ROUTER -->
   <section class="section section-white" id="paths">
     <div class="container">
-      <div class="kicker">Pick Your Print Method</div>
-      <h2 class="h2-serif">Short-run, full-colour CMYK, or bulk single-colour — all in one place.</h2>
+      <div class="kicker">How We Print Your Order</div>
+      <h2 class="h2-serif">Three simple options. Ready results.</h2>
       <div class="router-grid">
         <div class="router-card">
           <div>
-            <div class="kicker">Under 1,000 Imp / Plate</div>
-            <h3>Short-Run Digital &amp; Mini</h3>
-            <ul>
-              <li>Best for small batches, samples &amp; quick booklets.</li>
-              <li>No 1,000-impression plate minimum required.</li>
-              <li>Fast turnaround with clean trimming &amp; binding.</li>
-            </ul>
+            <div class="router-visual" aria-hidden="true">
+              <svg viewBox="0 0 180 96" fill="none">
+                <rect x="26" y="24" width="68" height="54" rx="6" fill="#F5F5F7" stroke="#0E0A6B" stroke-width="2"/>
+                <rect x="44" y="16" width="68" height="54" rx="6" fill="#FFF2F9" stroke="#FF008C" stroke-width="2"/>
+                <rect x="64" y="10" width="76" height="58" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+                <line x1="76" y1="24" x2="124" y2="24" stroke="#0E0A6B" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="76" y1="34" x2="116" y2="34" stroke="#76767C" stroke-width="2" stroke-linecap="round"/>
+                <line x1="76" y1="43" x2="108" y2="43" stroke="#76767C" stroke-width="2" stroke-linecap="round"/>
+                <rect x="76" y="52" width="26" height="7" rx="3" fill="#FF008C"/>
+              </svg>
+            </div>
+            <h3>Small Batch</h3>
+            <p class="router-desc">Samples, small runs &amp; quick booklets.</p>
           </div>
-          <a href="#quote" class="pill pill-outline" data-jump-preset="book">Start Short-Run Quote</a>
+          <a href="#quote" class="pill pill-outline" data-jump-preset="book">Start Small Quote</a>
         </div>
 
         <div class="router-card">
           <div>
-            <div class="kicker">1,000+ Imp · Inside Partner 4C Fleet</div>
-            <h3>4-Colour CMYK Offset</h3>
-            <ul>
-              <li>Full-colour covers, brochures, magazines &amp; catalogs.</li>
-              <li>Run on Japanese 4-colour presses through our inside partner.</li>
-              <li>300–600+ DPI CTP plates for crisp photography &amp; art.</li>
-            </ul>
+            <div class="router-visual" aria-hidden="true">
+              <svg viewBox="0 0 180 96" fill="none">
+                <rect x="18" y="18" width="52" height="62" rx="6" fill="#00AEEF" opacity="0.22" stroke="#00AEEF" stroke-width="2"/>
+                <rect x="58" y="12" width="54" height="66" rx="6" fill="#FF008C" opacity="0.2" stroke="#FF008C" stroke-width="2"/>
+                <rect x="96" y="18" width="60" height="62" rx="6" fill="#FFFFFF" stroke="#0E0A6B" stroke-width="2"/>
+                <circle cx="115" cy="37" r="9" fill="#FF008C"/>
+                <circle cx="131" cy="37" r="9" fill="#00AEEF" opacity="0.8"/>
+                <circle cx="123" cy="51" r="9" fill="#F5B800" opacity="0.85"/>
+                <line x1="106" y1="68" x2="146" y2="68" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Full-Colour Print</h3>
+            <p class="router-desc">Covers, brochures, magazines &amp; catalogs.</p>
           </div>
           <a href="#quote" class="pill pill-primary" data-jump-preset="brochure">Quote Colour Run</a>
         </div>
 
         <div class="router-card is-dark">
           <div>
-            <div class="kicker" style="color:var(--ap-magenta-soft);">1,000+ Imp · Trade &amp; Books</div>
-            <h3>1-Colour &amp; Book Bindery</h3>
-            <ul>
-              <li>Demy, Double Demy &amp; Double Cap offset runs.</li>
-              <li>1,001 to 5,000 imp (10 reams): per-impression rate only.</li>
-              <li>Softcover, Hardcover, Wiro &amp; 3-side hydraulic trim.</li>
-            </ul>
+            <div class="router-visual" aria-hidden="true">
+              <svg viewBox="0 0 180 96" fill="none">
+                <rect x="28" y="54" width="124" height="22" rx="5" fill="#0E0A6B" stroke="#FFFFFF" stroke-width="1.8"/>
+                <rect x="34" y="34" width="114" height="20" rx="5" fill="#FF008C" stroke="#FFFFFF" stroke-width="1.8"/>
+                <rect x="40" y="14" width="102" height="20" rx="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
+                <rect x="40" y="14" width="14" height="20" rx="3" fill="#0E0A6B"/>
+                <rect x="34" y="34" width="14" height="20" rx="3" fill="#111111"/>
+                <rect x="28" y="54" width="14" height="22" rx="3" fill="#FF008C"/>
+                <line x1="62" y1="24" x2="128" y2="24" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+                <line x1="56" y1="44" x2="126" y2="44" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+                <line x1="52" y1="65" x2="132" y2="65" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h3>Books &amp; Bulk</h3>
+            <p class="router-desc">Printed, folded &amp; bound cleanly at scale.</p>
           </div>
-          <a href="#quote" class="pill pill-mag" data-jump-mode="b2b">Technical Estimator</a>
+          <a href="#quote" class="pill pill-mag" data-jump-mode="b2b">Quote Bulk Books</a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. PRESSES IN MOTION (SINGLE-COLOUR UNITS + SIBLING 4-COLOUR FLEET) -->
+  <!-- 6. PRESSES IN MOTION (ALL IN-HOUSE) -->
   <section class="section" id="presses">
     <div class="container">
-      <div class="kicker">Our Presses &amp; Inside Partner Colour Fleet</div>
-      <h2 class="h2-serif">Single-colour workhorses + Japanese 4-colour precision.</h2>
-      <p style="color:var(--text-secondary);max-width:680px;margin:0;">
-        Hover over a press card on desktop (mouse) — or scroll to centre a card on mobile — to auto-play full-HD live press clips. Our 4-colour CMYK jobs run on our inside partner's 4-colour fleet right on Kiledhar Street.
+      <div class="kicker">Our In-House Pressroom</div>
+      <h2 class="h2-serif">Single-colour &amp; 4-colour presses — all in-house.</h2>
+      <p style="color:var(--text-secondary);max-width:620px;margin:0;">
+        Hover on desktop — or scroll on mobile — to preview our presses running.
       </p>
 
       <div class="press-grid">
@@ -877,13 +890,13 @@
             <span class="press-media-play">▶ HOVER TO PLAY (3 CLIPS)</span>
           </div>
           <div class="press-body">
-            <span class="press-size-badge">In-House Single-Colour · Demy / Double Cap</span>
+            <span class="press-size-badge">In-House Single-Colour</span>
             <h3 class="press-machine-title title-perle-row">
               <span class="title-perle">perle<em>127</em></span>
               <span class="title-cm-ikegami"><em>color</em><span>metal</span> <span class="cm-ikegai">IKEGAI</span></span>
             </h3>
             <p style="margin:0;font-size:14px;color:var(--text-secondary);">
-              <strong>Results printed:</strong> Novels, textbooks, exam booklets, ledgers &amp; monochrome books in any script.
+              <strong>Output:</strong> Novels, textbooks, exam booklets &amp; ledgers.
             </p>
           </div>
         </article>
@@ -895,10 +908,10 @@
             <span class="press-media-play">▶ HOVER / TAP 3s PREVIEW</span>
           </div>
           <div class="press-body">
-            <span class="press-size-badge">In-House Single-Colour · Commercial Sheetfed</span>
+            <span class="press-size-badge">In-House Single-Colour</span>
             <h3 class="press-machine-title title-perle-slab">PERLE <span class="title-perle-cm">color metal</span></h3>
             <p style="margin:0;font-size:14px;color:var(--text-secondary);">
-              <strong>Results printed:</strong> Bulk academic editions, workbooks &amp; spot-colour commercial runs.
+              <strong>Output:</strong> Workbooks, school editions &amp; spot-colour print.
             </p>
           </div>
         </article>
@@ -917,10 +930,10 @@
             <span class="press-media-play">▶ HOVER TO PLAY (4 CLIPS)</span>
           </div>
           <div class="press-body">
-            <span class="press-size-badge">In-House Single-Colour · Double Demy Class</span>
+            <span class="press-size-badge">In-House Single-Colour</span>
             <h3 class="press-machine-title title-newkony"><span class="mk-lower">newkony</span><span class="mk-model">L-37</span><span class="mk-brand">KOMORI</span></h3>
             <p style="margin:0;font-size:14px;color:var(--text-secondary);">
-              <strong>Results printed:</strong> High-speed Demy &amp; Double Demy book signatures, forms &amp; long-run text pages.
+              <strong>Output:</strong> High-speed books, forms &amp; long-run text pages.
             </p>
           </div>
         </article>
@@ -945,142 +958,112 @@
               <span class="title-heidelberg-spec">71 × 102 cm · 28 × 40&Prime;</span>
             </h3>
             <p style="margin:0;font-size:14px;color:var(--text-secondary);">
-              <strong>Results printed:</strong> Large-sheet multi-up book signatures, dense ink solids &amp; crisp monochrome editions.
+              <strong>Output:</strong> Large-sheet books, crisp ink solids &amp; bulk runs.
             </p>
           </div>
         </article>
 
         <article class="press-card">
           <div class="press-media" data-video-card>
-            <span class="press-media-tag">INSIDE PARTNER</span>
+            <span class="press-media-tag">IN-HOUSE</span>
             <strong class="title-mitsubishi" style="font-size:17px;color:#FFF;">MITSUBISHI DAIYA 1E</strong>
             <span class="press-media-play">▶ HOVER / TAP 3s PREVIEW</span>
           </div>
           <div class="press-body">
-            <span class="press-size-badge">Inside Partner Unit · Max Sheet 51 × 73 cm</span>
+            <span class="press-size-badge">In-House 4-Colour · 51 × 73 cm</span>
             <h3 class="press-machine-title title-mitsubishi">MITSUBISHI DAIYA 1E</h3>
             <p style="margin:0;font-size:14px;color:var(--text-secondary);">
-              <strong>Results printed:</strong> High-volume 4-colour books, magazines, catalogues &amp; bulk brochures.
+              <strong>Output:</strong> Full-colour books, magazines &amp; bulk brochures.
             </p>
           </div>
         </article>
 
         <article class="press-card">
           <div class="press-media" data-video-card>
-            <span class="press-media-tag">INSIDE PARTNER</span>
+            <span class="press-media-tag">IN-HOUSE</span>
             <strong class="title-shinohara" style="font-size:18px;color:#FFF;">SHINOHARA 66 IV &amp; 52 IV K</strong>
             <span class="press-media-play">▶ HOVER / TAP 3s PREVIEW</span>
           </div>
           <div class="press-body">
-            <span class="press-size-badge">Inside Partner Unit · Japanese 4-Colour Precision</span>
+            <span class="press-size-badge">In-House 4-Colour · Precision Colour</span>
             <h3 class="press-machine-title title-shinohara">SHINOHARA 66 IV &amp; 52 IV K</h3>
             <p style="margin:0;font-size:14px;color:var(--text-secondary);">
-              <strong>Results printed:</strong> Sharp CMYK covers, annual reports, fine Tamil/English typography &amp; brochures.
+              <strong>Output:</strong> Vibrant colour covers, annual reports &amp; catalogs.
             </p>
           </div>
         </article>
       </div>
 
-      <!-- Compact Buyer Cheat Sheet Tabs (Paper GSM + Capacity & Turnaround) -->
-      <div style="margin-top:34px;">
-        <div class="tab-row">
-          <button type="button" class="tab-btn is-active" data-cheat="gsm">Paper GSM Quick Guide</button>
-          <button type="button" class="tab-btn" data-cheat="cap">Capacity &amp; File Checklist</button>
-        </div>
-        <div id="cheat-gsm" style="overflow-x:auto;">
-          <table class="cheat-table">
-            <thead><tr><th>Paper Thickness</th><th>Common Use</th><th>Finish Feel</th></tr></thead>
-            <tbody>
-              <tr><td><strong>60–70 GSM</strong></td><td>Exam papers, ruled registers, economy books</td><td>Lightweight uncoated</td></tr>
-              <tr><td><strong>80–100 GSM</strong></td><td>Novels, textbooks, letterheads, workbooks</td><td>Crisp standard book paper</td></tr>
-              <tr><td><strong>130–170 GSM</strong></td><td>Full-colour brochures, flyers &amp; catalogs</td><td>Smooth Matte or Gloss Art</td></tr>
-              <tr><td><strong>250–350 GSM</strong></td><td>Softcover book covers &amp; diary boards</td><td>Thick card + lamination</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div id="cheat-cap" class="hidden" style="overflow-x:auto;">
-          <table class="cheat-table">
-            <thead><tr><th>Pressroom Spec</th><th>Standard</th><th>Notes</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Offset MOQ</strong></td><td>1,000 impressions / plate</td><td>Includes CTP plate + makeready + impressions</td></tr>
-              <tr><td><strong>1,001 – 5,000 Imp</strong></td><td>Up to 10 reams</td><td>Per-impression rate only (no repeat plate/makeready)</td></tr>
-              <tr><td><strong>CTP Plate DPI</strong></td><td>300 DPI to 600+ DPI</td><td>Higher DPI takes longer on CTP &amp; adds to plate cost</td></tr>
-              <tr><td><strong>Artwork Files</strong></td><td>PDF / CorelDRAW / AI</td><td>3 mm bleed, CMYK / 100% K, fonts outlined</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
       <div class="all-sizes-note">
         <div>
-          <strong style="font-size:16px;display:block;">All Indian Commercial Sizes · Purely Printing &amp; Binding</strong>
-          <span style="font-size:13.5px;opacity:0.85;">Dedicated to offset printing, folding, trimming &amp; book binding — all handled under one roof (no carton boxes or die-cutting).</span>
+          <strong style="font-size:16px;display:block;">Strictly Printing &amp; Book Binding</strong>
+          <span style="font-size:13.5px;opacity:0.85;">All printing, folding, trimming &amp; binding done in-house (no carton boxes or die-cutting).</span>
         </div>
         <a href="press-explore.html" class="pill pill-mag">Explore the Press Cycle →</a>
       </div>
     </div>
   </section>
 
-  <!-- 6B. OUR STORY, ESTABLISHED YEAR, LEADERSHIP & VISION -->
+  <!-- 6B. OUR STORY (ESTABLISHED 1996) -->
   <section class="section section-white" id="story">
     <div class="container">
       <div class="heritage-grid">
         <div>
-          <span class="hero-badge" style="margin-bottom:10px;">SINCE [YEAR] · TIRUCHIRAPPALLI</span>
-          <h2 class="h2-serif">Rooted in Tiruchirappalli, built for modern publishing.</h2>
+          <span class="hero-badge" style="margin-bottom:10px;">SINCE 1996 · TIRUCHIRAPPALLI</span>
+          <h2 class="h2-serif">Making books &amp; print in-house since 1996.</h2>
           <p style="color:var(--text-secondary);font-size:15.5px;line-height:1.65;margin:0 0 12px;">
-            <strong>Where we are heading:</strong> Combining decades of hands-on offset press craft with modern pre-press accuracy and direct, simple ordering — serving publishers, schools, and creators across India.
+            Built for publishers, schools, businesses &amp; agencies who simply want clean, on-time finished print.
           </p>
           <div class="heritage-cards">
             <div class="heritage-card">
-              <small>Established / Since</small>
-              <strong>[Founding Year]</strong>
+              <small>Established</small>
+              <strong>1996</strong>
             </div>
             <div class="heritage-card">
-              <small>Founder</small>
-              <strong>[Founder Name]</strong>
+              <small>Pressroom &amp; Bindery</small>
+              <strong>100% In-House</strong>
             </div>
             <div class="heritage-card">
-              <small>Managing Director / Proprietor</small>
-              <strong>[MD / Proprietor Name]</strong>
+              <small>Binding Options</small>
+              <strong>Soft, Hard &amp; Wiro</strong>
             </div>
             <div class="heritage-card">
-              <small>Direction</small>
-              <strong>In-House B2B + Direct D2C</strong>
+              <small>Scripts</small>
+              <strong>All Languages Welcome</strong>
             </div>
           </div>
         </div>
-        <div class="shopfloor-slot" style="min-height:300px;background:var(--bg-ink);color:rgba(255,255,255,0.75);">
-          <span class="kicker" style="color:var(--ap-magenta-soft);">FOUNDER &amp; WORKSHOP PORTRAIT SLOT</span>
-          <strong style="font-size:17px;color:#FFFFFF;">Asian Press Leadership &amp; Floor</strong>
-          <span style="font-size:12px;margin-top:4px;">Ready for your founder / MD portrait or heritage photo</span>
+        <div class="shopfloor-slot" style="min-height:280px;background:var(--bg-ink);color:rgba(255,255,255,0.75);">
+          <span class="kicker" style="color:var(--ap-magenta-soft);">ASIAN PRESS · EST. 1996</span>
+          <strong style="font-size:17px;color:#FFFFFF;">Tiruchirappalli Workshop</strong>
+          <span style="font-size:12px;margin-top:4px;">33/68, Kiledhar Street · Since 1996</span>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 7. PLAIN-ENGLISH FAQ -->
+  <!-- 7. QUICK FAQ -->
   <section class="section section-white" id="faq">
     <div class="container" style="max-width:860px;">
-      <div class="kicker">Before You Enquire</div>
-      <h2 class="h2-serif">Common questions, answered plainly.</h2>
+      <div class="kicker">Quick Answers</div>
+      <h2 class="h2-serif">Everything else you need to know.</h2>
       <div class="faq-list">
         <div class="faq-item is-open">
-          <button type="button" class="faq-q">What is the minimum order for offset printing? <span>−</span></button>
+          <button type="button" class="faq-q">Can I print fewer than 1,000 copies? <span>−</span></button>
           <p class="faq-a">
-            Our in-house offset MOQ is <strong>1,000 impressions per plate</strong> (which includes plate making, makeready, and up to 1,000 impressions — so 250 or 750 impressions carry the same printing charge, while paper scales to your exact copy count). Need fewer than 1,000 impressions on a budget? We handle short runs cleanly via digital or mini-offset as well.
+            Yes — we handle small batches (samples, short runs, 250–750 copies) cleanly as well as bulk 1,000+ runs.
           </p>
         </div>
         <div class="faq-item">
-          <button type="button" class="faq-q">How does pricing change between 1,000 and 5,000 impressions (10 reams)? <span>+</span></button>
+          <button type="button" class="faq-q">Do you print in Tamil, English, Hindi &amp; Arabic? <span>+</span></button>
           <p class="faq-a">
-            After the initial 1,000-impression bundle up to 10 reams (5,000 sheets), you only pay the per-impression running charge plus paper — no repeat plate or makeready charges.
+            Yes — your books or brochures can contain any script, illustrations, or bilingual layouts.
           </p>
         </div>
         <div class="faq-item">
-          <button type="button" class="faq-q">Does plate DPI affect the price? <span>+</span></button>
+          <button type="button" class="faq-q">Is everything printed and bound in-house? <span>+</span></button>
           <p class="faq-a">
-            Yes — standard commercial plates start at <strong>300 DPI</strong>. Higher resolutions up to <strong>600+ DPI</strong> (for crisp illustrations and fine artwork) take longer to expose on the CTP machine and carry a higher pre-press plate rate.
+            Yes — single-colour, 4-colour, folding, trimming, softcover, hardcover, and wiro binding are all handled in-house at our Tiruchirappalli press.
           </p>
         </div>
       </div>
@@ -1092,13 +1075,13 @@
     <div class="container">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
         <div>
-          <div class="kicker">Instant Job Spec</div>
-          <h2 class="h2-condensed">Tell Us What You'd Like to Make</h2>
-          <p style="margin:0;font-size:14px;color:var(--text-secondary);">Don't know paper or print terms? No problem — pick an option below or choose "Guide Me" and we'll help you.</p>
+          <div class="kicker">Instant Quote</div>
+          <h2 class="h2-condensed">Tell Us What You Want Printed</h2>
+          <p style="margin:0;font-size:14px;color:var(--text-secondary);">Pick an option below or choose "Guide Me".</p>
         </div>
         <div class="mode-switch">
-          <button type="button" class="mode-btn is-active" data-mode="d2c">Simple (D2C)</button>
-          <button type="button" class="mode-btn" data-mode="b2b">Technical (B2B)</button>
+          <button type="button" class="mode-btn is-active" data-mode="d2c">Quick Quote</button>
+          <button type="button" class="mode-btn" data-mode="b2b">Bulk / Agency</button>
         </div>
       </div>
 
@@ -1199,11 +1182,11 @@
               <div style="font-family:'Newsreader',serif;font-style:italic;font-size:13.5px;color:var(--ap-magenta-soft);">All you need in one place</div>
             </div>
           </div>
-          <p style="font-size:13px;color:rgba(255,255,255,0.72);margin:0;">33/68, Kiledhar Street, Tiruchirappalli - 620 002<br/>Ph: 0431-2700888 · Cell: +91 89254 97313</p>
+          <p style="font-size:13px;color:rgba(255,255,255,0.72);margin:0;">33/68, Kiledhar Street, Tiruchirappalli - 620 002 · Est. 1996</p>
         </div>
         <div><h4>Products</h4><ul><li>Books &amp; Novels</li><li>Brochures</li><li>Registers</li><li>Diaries</li></ul></div>
         <div><h4>Capabilities</h4><ul><li>1C &amp; 4C Offset</li><li>Folding &amp; Trimming</li><li>Soft, Hard &amp; Wiro</li><li>Any Language</li></ul></div>
-        <div><h4>Contact</h4><ul><li>asiantry2@gmail.com</li><li>+91 93451 54415</li><li>Mon–Sat Workshop</li></ul></div>
+        <div><h4>Contact</h4><ul><li><a href="mailto:asiantry2@gmail.com">asiantry2@gmail.com</a></li><li><a href="tel:8925497313">8925497313</a></li><li>Mon–Sat Workshop</li></ul></div>
       </div>
       <div class="footer-bottom">
         <span>© 2026 Asian Press, Tiruchirappalli</span>
@@ -1404,14 +1387,6 @@
       guide: { size: "novel", paper: "80", colour: "B&W Inside + Colour Cover", binding: "Softcover (Paperback)", pages: 100 }
     };
 
-    document.querySelectorAll("[data-cheat]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const target = btn.dataset.cheat;
-        document.querySelectorAll("[data-cheat]").forEach((b) => b.classList.toggle("is-active", b.dataset.cheat === target));
-        document.getElementById("cheat-gsm").classList.toggle("hidden", target !== "gsm");
-        document.getElementById("cheat-cap").classList.toggle("hidden", target !== "cap");
-      });
-    });
     const d2cMap = {
       novel: { label: '5.5"×8.5"', sheetName: "Demy" },
       a4: { label: '8.3"×11.7"', sheetName: "Double Demy" },
@@ -1459,28 +1434,23 @@
       document.getElementById("under-moq-box").classList.toggle("hidden", imp >= 1000);
 
       const hint = document.getElementById("qty-hint");
-      let slabLbl = "1k + Per-Imp", slabText = "";
+      let slabLbl = "Offset Print", slabText = "";
       if (imp < 1000) {
         if (fulfill === "offset_anyway") {
-          hint.textContent = "Under 1,000 imp/plate: 1,000-impression slab (plate+makeready); paper scales to " + qty + " copies.";
+          hint.textContent = "Small batch on full offset press";
           hint.classList.add("is-short");
-          slabLbl = "Offset 1k Slab";
+          slabLbl = "Offset Print";
           slabText = "Full Offset (1,000 imp/plate min + actual paper for " + qty + ")";
         } else {
-          hint.textContent = "Under 1,000 imp/plate MOQ: Handled via Short-Run Digital / Mini-Offset.";
+          hint.textContent = "Short-run print — quick turnaround";
           hint.classList.add("is-short");
-          slabLbl = "Short-Run (<1k)";
-          slabText = "Short-Run Digital / Mini-Offset (<1,000 imp/plate)";
+          slabLbl = "Short-Run";
+          slabText = "Short-Run Digital / Mini-Offset (<1,000 copies)";
         }
-      } else if (imp <= 5000) {
-        hint.textContent = imp.toLocaleString("en-IN") + " imp/plate (" + reams + " reams): Base 1k slab + per-impression rate only.";
-        hint.classList.remove("is-short");
-        slabText = "Offset (" + reams + " reams: base 1k + per-impression above 1,000)";
       } else {
-        hint.textContent = imp.toLocaleString("en-IN") + " imp/plate (>10 reams): High-volume custom offset tier.";
+        hint.textContent = "Bulk offset pricing active";
         hint.classList.remove("is-short");
-        slabLbl = "Bulk (>10 Ream)";
-        slabText = "High-Volume Offset (" + reams + " reams/plate)";
+        slabText = "Bulk Offset (" + reams + " reams)";
       }
 
       if (mode === "d2c") {
