@@ -112,6 +112,7 @@
       <div class="fg"><label for="u-notes">Any Extra Notes (Optional)</label><textarea id="u-notes" rows="2" placeholder="Target date, cover finish, or special instructions..."></textarea></div>
       <div class="pill-row">
         <button type="submit" class="pill pill-mag">Confirm &amp; Send on WhatsApp</button>
+        <a href="tel:8925497313" class="pill pill-out" style="text-decoration:none;">Call 89254 97313</a>
         <button type="button" class="pill pill-out" id="email-btn">Send via Email Instead</button>
       </div>
     </form>
@@ -137,6 +138,9 @@
     document.getElementById("c-l4").textContent = profile.l4;
     document.getElementById("c-v4").textContent = profile.v4;
     document.getElementById("c-extra").textContent = profile.extra;
+    if (profile.name) document.getElementById("u-name").value = profile.name;
+    if (profile.phone) document.getElementById("u-phone").value = profile.phone;
+    if (profile.notes) document.getElementById("u-notes").value = profile.notes;
 
     function buildMsg() {
       const name = document.getElementById("u-name").value.trim() || "Not provided";

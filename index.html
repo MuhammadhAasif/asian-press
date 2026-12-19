@@ -315,14 +315,43 @@
       .cheat-table th, .cheat-table td { padding: 8px 6px; }
       .cheat-table th { font-size: 10px; }
     }
-    .wa-float {
+    .desktop-dock {
       position: fixed; bottom: 18px; right: 18px; z-index: 80;
+      display: flex; gap: 8px; align-items: center;
+    }
+    .dock-call {
+      background: var(--ap-indigo); color: #FFF; border-radius: var(--sq-sm);
+      padding: 10px 16px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 10px 24px rgba(14,10,107,0.22);
+    }
+    .wa-float {
       background: #16A34A; color: #FFF; border-radius: var(--sq-sm);
-      padding: 10px 18px; font-size: 13px; font-weight: 600;
+      padding: 10px 16px; font-size: 13px; font-weight: 600;
       box-shadow: 0 10px 24px rgba(0,0,0,0.18);
     }
-    @media (max-width: 600px), (max-height: 480px) {
-      .wa-float { bottom: 12px; right: 12px; padding: 8px 13px; font-size: 12px; }
+    .mobile-dock {
+      display: none;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+      grid-template-columns: 1fr 1fr 1.15fr;
+      gap: 8px;
+      box-shadow: 0 -8px 24px rgba(17,17,17,0.08);
+    }
+    .mob-dock-btn {
+      display: flex; align-items: center; justify-content: center;
+      border-radius: var(--sq-sm); padding: 10px 8px;
+      font-size: 12.5px; font-weight: 700; text-align: center; white-space: nowrap;
+    }
+    .mob-dock-call { background: var(--ap-blush); color: var(--ap-indigo); border: 1.5px solid var(--ap-indigo); }
+    .mob-dock-wa { background: #16A34A; color: #FFF; }
+    .mob-dock-order { background: var(--ap-magenta); color: #FFF; }
+    @media (max-width: 640px) {
+      .desktop-dock { display: none; }
+      .mobile-dock { display: grid; }
     }
 
     /* 5. Two Ways to Work With Us (D2C Short-Run vs B2B Offset) */
@@ -644,11 +673,23 @@
     .metric { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); border-radius: var(--sq-sm); padding: 10px 12px; }
     .m-label { font-size: 10.5px; font-weight: 600; color: rgba(255,255,255,0.62); text-transform: uppercase; }
     .m-val { font-family: "Barlow Condensed", sans-serif; font-size: 24px; font-weight: 800; }
+    .assure-strip {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px;
+    }
+    .assure-pill {
+      background: #FFFFFF; border: 1px solid var(--border);
+      border-radius: var(--sq-xs); padding: 6px 12px;
+      font-size: 12px; font-weight: 600; color: var(--ap-indigo);
+    }
+    .order-sub-actions {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px;
+    }
+    @media (max-width: 560px) { .order-sub-actions { grid-template-columns: 1fr; } }
     .spec-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14); border-radius: var(--sq-sm); padding: 12px; font-size: 12px; line-height: 1.5; white-space: pre-wrap; margin-bottom: 14px; color: rgba(255,255,255,0.9); }
     .hidden { display: none !important; }
 
     /* 9. Dark Footer (Lovely Offset Clarity + Craighill Giant Wordmark) */
-    footer { background: #0D0D0F; color: #FFFFFF; padding: 48px 0 82px; }
+    footer { background: #0D0D0F; color: #FFFFFF; padding: 48px 0 96px; }
     .footer-wordmark { font-family: "Newsreader", serif; font-size: clamp(56px, 14vw, 180px); line-height: 0.9; text-align: center; margin-bottom: 32px; }
     .footer-cols { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid rgba(255,255,255,0.12); }
     @media (max-width: 780px) { .footer-cols { grid-template-columns: 1fr 1fr; } }
@@ -716,7 +757,8 @@
         <div>
           <h1 style="font-style:italic;color:var(--ap-indigo);margin:0 0 24px;">All you need in one place.</h1>
           <div class="hero-btns">
-            <a href="#quote" class="pill pill-primary">Request a Quote</a>
+            <a href="#quote" class="pill pill-primary">Place an Order</a>
+            <a href="tel:8925497313" class="pill pill-outline">Call 89254 97313</a>
           </div>
         </div>
         <div class="shopfloor-slot">
@@ -1065,12 +1107,17 @@
     <div class="container">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
         <div>
-          <div class="kicker">Instant Quote</div>
-          <h2 class="h2-condensed">Tell Us What You Want Printed</h2>
-          <p style="margin:0;font-size:14px;color:var(--text-secondary);">Pick an option below or choose "Guide Me".</p>
+          <div class="kicker">Place Your Order</div>
+          <h2 class="h2-condensed">Order Print or Request a Call</h2>
+          <p style="margin:0;font-size:14px;color:var(--text-secondary);">Pick an option below, send on WhatsApp in 1 tap, or call <a href="tel:8925497313" style="color:var(--ap-indigo);font-weight:700;">89254 97313</a>.</p>
+          <div class="assure-strip">
+            <span class="assure-pill">In-House Since 1996</span>
+            <span class="assure-pill">Proof Approved Before Print</span>
+            <span class="assure-pill">Pan-India Dispatch</span>
+          </div>
         </div>
         <div class="mode-switch">
-          <button type="button" class="mode-btn is-active" data-mode="d2c">Quick Quote</button>
+          <button type="button" class="mode-btn is-active" data-mode="d2c">Quick Order</button>
           <button type="button" class="mode-btn" data-mode="b2b">Bulk / Agency</button>
         </div>
       </div>
@@ -1153,7 +1200,21 @@
               <div class="fg" style="margin-bottom:0;"><label for="q-dpi">CTP Plate Resolution</label><select id="q-dpi"><option value="300 DPI (Standard CTP)">300 DPI — Standard CTP</option><option value="600+ DPI (Higher CTP plate cost)">600+ DPI — High-Definition (Higher plate cost)</option></select></div>
             </div>
           </div>
-          <button type="button" class="pill pill-mag" style="width:100%;margin-top:8px;" id="proceed-quote-btn">Proceed to Confirm Quote →</button>
+          <div style="border-top:1px solid var(--border);padding-top:16px;margin-top:6px;">
+            <div class="kicker">2. Your Contact (For Callback or Direct Order)</div>
+            <div class="row-2">
+              <div class="fg"><label for="q-name">Your Name / Business</label><input type="text" id="q-name" placeholder="Name or Company" /></div>
+              <div class="fg"><label for="q-phone">10-Digit Phone / WhatsApp</label><input type="tel" id="q-phone" inputmode="tel" placeholder="10-digit mobile number" /></div>
+            </div>
+            <div class="fg" style="margin-bottom:10px;"><label for="q-notes">Delivery Location / Deadline (Optional)</label><input type="text" id="q-notes" placeholder="e.g., Trichy delivery, needed by next week" /></div>
+          </div>
+
+          <button type="button" class="pill pill-mag" style="width:100%;margin-top:6px;" id="direct-wa-btn">Place Order on WhatsApp →</button>
+          <div class="order-sub-actions">
+            <a href="tel:8925497313" class="pill pill-outline" style="padding:9px 12px;font-size:12.5px;">Call 89254 97313</a>
+            <button type="button" class="pill pill-outline" style="padding:9px 12px;font-size:12.5px;" id="direct-email-btn">Send by Email</button>
+            <button type="button" class="pill pill-outline" style="padding:9px 12px;font-size:12.5px;" id="proceed-quote-btn">Review Summary →</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1185,7 +1246,16 @@
     </div>
   </footer>
 
-  <a href="https://wa.me/918925497313" target="_blank" rel="noopener" class="wa-float">Chat on WhatsApp</a>
+  <div class="desktop-dock">
+    <a href="tel:8925497313" class="dock-call">Call 89254 97313</a>
+    <a href="https://wa.me/918925497313?text=Hi%20Asian%20Press%2C%20I%20would%20like%20to%20place%20a%20print%20order." target="_blank" rel="noopener" class="wa-float">WhatsApp Order</a>
+  </div>
+
+  <div class="mobile-dock" aria-label="Quick Order & Call Actions">
+    <a href="tel:8925497313" class="mob-dock-btn mob-dock-call">Call Now</a>
+    <a href="https://wa.me/918925497313?text=Hi%20Asian%20Press%2C%20I%20would%20like%20to%20place%20a%20print%20order." target="_blank" rel="noopener" class="mob-dock-btn mob-dock-wa">WhatsApp</a>
+    <a href="#quote" class="mob-dock-btn mob-dock-order">Place Order</a>
+  </div>
 
   <script>
     // Mobile menu
@@ -1419,6 +1489,13 @@
         slabText = "Bulk Offset (" + reams + " reams)";
       }
 
+      const nameVal = (document.getElementById("q-name").value || "").trim();
+      const phoneVal = (document.getElementById("q-phone").value || "").trim();
+      const notesVal = (document.getElementById("q-notes").value || "").trim();
+      const contactBlock = (nameVal || phoneVal || notesVal)
+        ? `\nName: ${nameVal || "Not provided"} | Phone: ${phoneVal || "Not provided"}${notesVal ? "\nNotes: " + notesVal : ""}`
+        : "";
+
       if (mode === "d2c") {
         const d = d2cMap[document.getElementById("d2c-size").value];
         const gsm = Number(document.getElementById("d2c-paper").value);
@@ -1428,8 +1505,9 @@
           l2: "Printing Slab", v2: slabLbl,
           l3: "Thickness", v3: spine + " mm",
           l4: "Copies", v4: qty.toLocaleString("en-IN"),
+          name: nameVal, phone: phoneVal, notes: notesVal,
           extra: `${pages} pp @ ${gsm} GSM · ${colour} · ${binding} · ${lang} (${art}) · ${dpi}`,
-          summary: `Asian Press Quote (Simple):\nSize: ${d.label} (${d.sheetName}) | ${pages} pp @ ${gsm} GSM\nQty: ${qty} copies | ${slabText}\nFinish: ${colour}, ${binding} | ${dpi} | ${lang} (${art})`
+          summary: `Asian Press Order (Quick):\nSize: ${d.label} (${d.sheetName}) | ${pages} pp @ ${gsm} GSM\nQty: ${qty} copies | ${slabText}\nFinish: ${colour}, ${binding} | ${dpi} | ${lang} (${art})${contactBlock}`
         };
       } else {
         const sh = b2bMap[document.getElementById("b2b-sheet").value];
@@ -1445,14 +1523,22 @@
           l2: "Billed Imp/Plate", v2: billed.toLocaleString("en-IN"),
           l3: "Spine Width", v3: spine + " mm",
           l4: "Paper Weight", v4: kg.toLocaleString("en-IN") + " kg",
+          name: nameVal, phone: phoneVal, notes: notesVal,
           extra: `${sh.name} (${fold}pp) · ${pages} pp @ ${gsm} GSM · ${slabText} · ${dpi}`,
-          summary: `Asian Press Quote (B2B):\nSheet: ${sh.name} ${fold}pp | ${pages} pp @ ${gsm} GSM | Qty: ${qty} (Billed Imp/Plate: ${billed})\nSheets: ${total} (~${kg} kg) | Spine: ${spine} mm | ${dpi}\nFinish: ${colour}, ${binding} | ${lang} (${art})`
+          summary: `Asian Press Order (Bulk / Agency):\nSheet: ${sh.name} ${fold}pp | ${pages} pp @ ${gsm} GSM | Qty: ${qty} (Billed Imp/Plate: ${billed})\nSheets: ${total} (~${kg} kg) | Spine: ${spine} mm | ${dpi}\nFinish: ${colour}, ${binding} | ${lang} (${art})${contactBlock}`
         };
       }
     }
 
-    document.querySelectorAll("[data-jump-preset]").forEach((el) => el.addEventListener("click", () => { setMode("d2c"); applyPreset(el.dataset.jumpPreset); }));
-    document.querySelectorAll("[data-jump-mode]").forEach((el) => el.addEventListener("click", () => setMode(el.dataset.jumpMode)));
+    document.querySelectorAll("[data-jump-preset]").forEach((el) => el.addEventListener("click", () => {
+      setMode("d2c");
+      applyPreset(el.dataset.jumpPreset);
+      setTimeout(() => document.getElementById("q-phone").focus({ preventScroll: true }), 350);
+    }));
+    document.querySelectorAll("[data-jump-mode]").forEach((el) => el.addEventListener("click", () => {
+      setMode(el.dataset.jumpMode);
+      setTimeout(() => document.getElementById("q-phone").focus({ preventScroll: true }), 350);
+    }));
     document.querySelectorAll(".preset-card").forEach((c) => c.addEventListener("click", () => applyPreset(c.dataset.preset)));
     document.querySelectorAll(".mode-btn").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
     document.getElementById("adv-toggle-btn").addEventListener("click", () => {
@@ -1461,6 +1547,14 @@
       document.getElementById("adv-toggle-btn").textContent = advOpen ? "− Hide custom options" : "+ Customize paper, binding, DPI & offset options (Optional)";
     });
     document.querySelectorAll("input, select").forEach((el) => el.addEventListener("input", update));
+    document.getElementById("direct-wa-btn").addEventListener("click", () => {
+      const profile = update();
+      window.open("https://wa.me/918925497313?text=" + encodeURIComponent(profile.summary), "_blank", "noopener");
+    });
+    document.getElementById("direct-email-btn").addEventListener("click", () => {
+      const profile = update();
+      window.location.href = "mailto:asiantry2@gmail.com?subject=" + encodeURIComponent("Print Order Request — Asian Press") + "&body=" + encodeURIComponent(profile.summary);
+    });
     document.getElementById("proceed-quote-btn").addEventListener("click", () => {
       const profile = update();
       sessionStorage.setItem("ap_quote_profile", JSON.stringify(profile));
