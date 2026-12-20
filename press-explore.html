@@ -86,7 +86,7 @@
       .press-caption { font-size: 11.5px; height: auto; min-height: 24px; margin: 0 0 4px; }
     }
     .progress-rail { height: 3px; width: 100%; background: rgba(17,17,17,0.08); overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--ap-indigo), var(--ap-magenta)); }
+    .progress-fill { height: 100%; width: 100%; transform-origin: left center; transform: scaleX(0); will-change: transform; background: linear-gradient(90deg, var(--ap-indigo), var(--ap-magenta)); }
 
     /* Footer */
     footer { background: #0D0D0F; color: #FFFFFF; padding: 48px 0 82px; }
@@ -233,36 +233,56 @@
       </svg>`;
     }
 
+    let svgRefs = { rotCw: [], rotCcw: [], sh: null, inkC: null, inkM: null, inkY: null, inkK: null, inkMono: null, counter: null };
+    let scrollable = Math.max(track.offsetHeight - stageEl.offsetHeight, 1);
+
+    function measureScrollable() {
+      scrollable = Math.max(track.offsetHeight - stageEl.offsetHeight, 1);
+    }
+
     function renderSvg() {
       lastIdx = -1;
       host.innerHTML = colorMode === "cmyk" ? build4C() : build1C();
-      update(lastProgress);
+      svgRefs = {
+        rotCw: host.querySelectorAll(".rot-cw"),
+        rotCcw: host.querySelectorAll(".rot-ccw"),
+        sh: document.getElementById("traveling-sheet"),
+        inkC: document.getElementById("ink-c"),
+        inkM: document.getElementById("ink-m"),
+        inkY: document.getElementById("ink-y"),
+        inkK: document.getElementById("ink-k"),
+        inkMono: document.getElementById("ink-mono"),
+        counter: document.getElementById("sim-counter")
+      };
+      update(lastProgress, true);
     }
 
-    function update(p) {
+    function update(p, force) {
       const c = Math.max(0, Math.min(1, p));
+      if (!force && Math.abs(c - lastProgress) < 0.0005) return;
       lastProgress = c;
-      fill.style.width = `${(c * 100).toFixed(1)}%`;
+      fill.style.transform = `scaleX(${c.toFixed(4)})`;
       const angle = c * 640;
-      host.querySelectorAll(".rot-cw").forEach((g) => g.setAttribute("transform", `rotate(${angle.toFixed(1)})`));
-      host.querySelectorAll(".rot-ccw").forEach((g) => g.setAttribute("transform", `rotate(${(-angle).toFixed(1)})`));
-      const sh = document.getElementById("traveling-sheet");
-      if (sh) {
+      const cwVal = `rotate(${angle.toFixed(1)})`;
+      const ccwVal = `rotate(${(-angle).toFixed(1)})`;
+      svgRefs.rotCw.forEach((g) => g.setAttribute("transform", cwVal));
+      svgRefs.rotCcw.forEach((g) => g.setAttribute("transform", ccwVal));
+      if (svgRefs.sh) {
         if (colorMode === "cmyk") {
           const sx = 74 + c * (922 - 74);
           const sy = c < 0.85 ? 220 : 220 - ((c - 0.85) / 0.15) * 8;
-          sh.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
-          document.getElementById("ink-c").setAttribute("opacity", sx >= 245 ? "1" : "0");
-          document.getElementById("ink-m").setAttribute("opacity", sx >= 405 ? "1" : "0");
-          document.getElementById("ink-y").setAttribute("opacity", sx >= 565 ? "1" : "0");
-          document.getElementById("ink-k").setAttribute("opacity", sx >= 725 ? "1" : "0");
-          document.getElementById("sim-counter").textContent = c > 0.88 ? "CMYK DELIVERED ✓" : "DELIVERY PILE";
+          svgRefs.sh.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+          svgRefs.inkC.setAttribute("opacity", sx >= 245 ? "1" : "0");
+          svgRefs.inkM.setAttribute("opacity", sx >= 405 ? "1" : "0");
+          svgRefs.inkY.setAttribute("opacity", sx >= 565 ? "1" : "0");
+          svgRefs.inkK.setAttribute("opacity", sx >= 725 ? "1" : "0");
+          svgRefs.counter.textContent = c > 0.88 ? "CMYK DELIVERED ✓" : "DELIVERY PILE";
         } else {
           const sx = 118 + c * (802 - 118);
           const sy = c < 0.82 ? 216 : 216 - ((c - 0.82) / 0.18) * 6;
-          sh.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
-          document.getElementById("ink-mono").setAttribute("opacity", sx >= 460 ? "1" : "0");
-          document.getElementById("sim-counter").textContent = c > 0.85 ? "DELIVERED ✓" : "DELIVERY PILE";
+          svgRefs.sh.setAttribute("transform", `translate(${sx.toFixed(1)}, ${sy.toFixed(1)})`);
+          svgRefs.inkMono.setAttribute("opacity", sx >= 460 ? "1" : "0");
+          svgRefs.counter.textContent = c > 0.85 ? "DELIVERED ✓" : "DELIVERY PILE";
         }
       }
       const idx = Math.min(stages.length - 1, Math.floor(c * stages.length));
@@ -281,14 +301,17 @@
       });
     });
 
+    window.addEventListener("resize", () => {
+      measureScrollable();
+      update(-track.getBoundingClientRect().top / scrollable, true);
+    }, { passive: true });
+
     window.addEventListener("scroll", () => {
       if (rafPending) return;
       rafPending = true;
       requestAnimationFrame(() => {
         rafPending = false;
-        const r = track.getBoundingClientRect();
-        const scrollable = Math.max(track.offsetHeight - stageEl.offsetHeight, 1);
-        update(-r.top / scrollable);
+        update(-track.getBoundingClientRect().top / scrollable, false);
       });
     }, { passive: true });
 

@@ -362,6 +362,10 @@
     window.addEventListener("resize", () => {
       if (isDesktopHover()) { if (activeCard) stopCard(activeCard); }
       else updateMobileCenterPlay();
+    }, { passive: true });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && activeCard) stopCard(activeCard);
+      else if (!document.hidden && !isDesktopHover()) updateMobileCenterPlay();
     });
     if (!isDesktopHover()) updateMobileCenterPlay();
   </script>
