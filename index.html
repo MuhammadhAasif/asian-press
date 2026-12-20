@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Arvo:wght@700&family=Chakra+Petch:wght@700&family=Michroma&family=Orbitron:wght@700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet" /></noscript>
   <style>
     :root {
@@ -38,9 +37,7 @@
     *, *::before, *::after { box-sizing: border-box; }
     @supports (corner-shape: squircle) {
       .pill, .mobile-btn, .nav-dropdown, .hero-badge, .shopfloor-slot,
-      .prod-card, .router-card, .router-visual,
-      .press-card, .press-media, .press-media-tag, .press-media-play, .press-stage-pill,
-      .press-size-badge, .all-sizes-note,
+      .prod-card, .router-card, .router-visual, .all-sizes-note,
       .mode-switch, .mode-btn, .panel, .preset-card, .faq-item,
       .dock-call, .wa-float, .mob-dock-btn, .fg input, .fg select {
         corner-shape: squircle;
@@ -55,10 +52,8 @@
       line-height: 1.55;
       overflow-x: clip;
     }
-    #paths, #presses, #story, #quote, #faq, footer { content-visibility: auto; }
+    #paths, #quote, #faq, footer { content-visibility: auto; }
     #paths { contain-intrinsic-size: auto 460px; }
-    #presses { contain-intrinsic-size: auto 980px; }
-    #story { contain-intrinsic-size: auto 320px; }
     #quote { contain-intrinsic-size: auto 840px; }
     #faq { contain-intrinsic-size: auto 520px; }
     footer { contain-intrinsic-size: auto 440px; }
@@ -443,209 +438,7 @@
     .path-card ul { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; }
     .path-b2b ul { color: rgba(255, 255, 255, 0.8); }
 
-    /* 6. Presses in Motion (3-4s Hover/Tap Video + Machine + Size + Results) */
-    .press-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-      margin-top: 24px;
-    }
-    @media (max-width: 820px) { .press-grid { grid-template-columns: 1fr; } }
-    .press-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: var(--sq-lg);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .press-media {
-      position: relative;
-      aspect-ratio: 16 / 9;
-      max-height: 460px;
-      background: #18181B;
-      color: rgba(255, 255, 255, 0.78);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      overflow: hidden;
-    }
-    .press-video { transform: translateZ(0); }
-    .press-media-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 2;
-      background: rgba(17, 17, 17, 0.78);
-      color: #FFF;
-      font-size: 10.5px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: var(--sq-xs);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-    }
-    .press-media-play {
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      z-index: 2;
-      background: var(--ap-magenta);
-      color: #FFF;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: var(--sq-xs);
-    }
-    .press-stage-pill {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      z-index: 2;
-      background: #16A34A;
-      color: #FFF;
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: var(--sq-xs);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.18s ease;
-    }
-    .press-media.is-playing .press-stage-pill { opacity: 1; }
-    video.press-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      opacity: 0;
-      transition: opacity 0.22s ease;
-      z-index: 1;
-      pointer-events: none;
-    }
-    .press-media.is-playing video.press-video.is-ready { opacity: 1; }
-    .press-body { padding: 20px; display: flex; flex-direction: column; gap: 10px; }
-    .press-machine-title {
-      margin: 0;
-      font-size: 21px;
-      line-height: 1.15;
-      color: var(--text-primary);
-    }
-    .title-perle {
-      font-family: "Poppins", sans-serif;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      font-size: 24px;
-      text-transform: lowercase;
-    }
-    .title-perle em {
-      font-style: italic;
-      font-weight: 800;
-    }
-    .title-perle-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 10px;
-    }
-    .title-cm-ikegami {
-      font-family: "Poppins", "Inter", sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      color: var(--text-secondary);
-      display: inline-flex;
-      align-items: baseline;
-      gap: 4px;
-    }
-    .title-cm-ikegami em {
-      font-style: italic;
-      font-weight: 800;
-      text-transform: lowercase;
-    }
-    .title-cm-ikegami .cm-ikegai {
-      font-family: "Barlow Condensed", "Inter", sans-serif;
-      font-weight: 800;
-      font-size: 14px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--ap-indigo);
-    }
-    .title-perle-slab {
-      font-family: "Arvo", Georgia, serif;
-      font-weight: 700;
-      letter-spacing: 0.055em;
-      font-size: 23px;
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-    .title-perle-cm {
-      font-family: "Inter", sans-serif;
-      font-style: italic;
-      font-weight: 600;
-      font-size: 13px;
-      letter-spacing: 0;
-      text-transform: lowercase;
-      color: var(--text-secondary);
-    }
-    .title-newkony {
-      font-family: "Michroma", sans-serif;
-      font-weight: 400;
-      letter-spacing: 0.03em;
-      font-size: 19px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 8px;
-    }
-    .title-newkony .mk-lower { text-transform: lowercase; }
-    .title-newkony .mk-model { font-size: 14px; letter-spacing: 0.06em; color: var(--ap-indigo); }
-    .title-newkony .mk-brand { font-size: 12px; letter-spacing: 0.1em; color: var(--text-secondary); text-transform: uppercase; }
-    .title-heidelberg {
-      font-family: "Orbitron", sans-serif;
-      font-weight: 800;
-      letter-spacing: 0.045em;
-      font-size: 17px;
-      text-transform: uppercase;
-    }
-    .title-heidelberg-spec {
-      display: block;
-      margin-top: 3px;
-      font-family: "Orbitron", sans-serif;
-      font-weight: 700;
-      font-size: 12px;
-      letter-spacing: 0.04em;
-      color: var(--ap-indigo);
-      text-transform: none;
-    }
-    .title-mitsubishi {
-      font-family: "Archivo Black", sans-serif;
-      font-weight: 400;
-      letter-spacing: 0.015em;
-      font-size: 18px;
-      text-transform: uppercase;
-    }
-    .title-shinohara {
-      font-family: "Chakra Petch", sans-serif;
-      font-weight: 700;
-      letter-spacing: 0.03em;
-      font-size: 20px;
-      text-transform: uppercase;
-    }
-    .press-size-badge {
-      display: inline-block;
-      align-self: flex-start;
-      background: var(--ap-blush);
-      color: var(--ap-indigo);
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: var(--sq-xs);
-    }
+    /* Info Band linking to dedicated Pressroom, Press Cycle & Our Story pages */
     .all-sizes-note {
       margin-top: 20px;
       background: var(--ap-indigo);
@@ -658,34 +451,6 @@
       gap: 16px;
       flex-wrap: wrap;
     }
-
-    /* Our Story (Clean Two-Generation Editorial Layout) */
-    .story-wrap { max-width: 760px; }
-    .story-kicker {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ap-indigo);
-      margin: 0 0 12px;
-    }
-    .story-title {
-      font-family: "Newsreader", Georgia, serif;
-      font-weight: 500;
-      font-size: clamp(32px, 4.2vw, 48px);
-      line-height: 1.06;
-      letter-spacing: -0.025em;
-      color: var(--text-primary);
-      margin: 0 0 18px;
-    }
-    .story-copy {
-      color: var(--text-secondary);
-      font-size: 16px;
-      line-height: 1.65;
-      margin: 0 0 14px;
-      max-width: 680px;
-    }
-    .story-copy:last-child { margin-bottom: 0; }
 
     /* 7. FAQ Accordion (Lovely Offset Style Plain-English Clarity) */
     .faq-list { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
@@ -775,10 +540,10 @@
       <ul class="nav-links">
         <li class="nav-item"><a href="#top" class="is-active">Overview</a></li>
         <li class="nav-item">
-          <a href="#presses">Pressroom ▾</a>
+          <a href="pressroom.html">Pressroom ▾</a>
           <div class="nav-dropdown">
+            <a href="pressroom.html">Single &amp; Multi Colour Presses</a>
             <a href="press-explore.html">Explore the Press (Cycle)</a>
-            <a href="#presses">Single &amp; Multi Colour Presses</a>
             <a href="#paths">Small &amp; Bulk Orders</a>
           </div>
         </li>
@@ -792,7 +557,7 @@
           </div>
         </li>
         <li class="nav-item"><a href="#faq">FAQ</a></li>
-        <li class="nav-item"><a href="#story">About</a></li>
+        <li class="nav-item"><a href="about.html">About</a></li>
       </ul>
       <div class="nav-actions">
         <a href="#quote" class="pill pill-primary" style="padding:8px 16px;font-size:12.5px;">Get a Quote</a>
@@ -801,13 +566,14 @@
     </div>
     <div class="mobile-drawer" id="mob-drawer">
       <a href="#top">Overview</a>
+      <a href="pressroom.html">Our Presses</a>
       <a href="press-explore.html">Explore the Press (Cycle)</a>
       <a href="book-printing.html">Book Printing</a>
       <a href="diary.html">Diaries &amp; Planners</a>
       <a href="commercial-products.html">Magazines &amp; Commercial</a>
       <a href="calendars.html">Monthly Calendars</a>
+      <a href="about.html">Our Story</a>
       <a href="#faq">Quick Answers (FAQ)</a>
-      <a href="#story">About</a>
       <a href="#quote">Get Quote</a>
     </div>
   </header>
@@ -973,144 +739,7 @@
     </div>
   </section>
 
-  <!-- 6. PRESSES IN MOTION (ALL IN-HOUSE) -->
-  <section class="section" id="presses">
-    <div class="container">
-      <div class="kicker">Our In-House Pressroom</div>
-      <h2 class="h2-serif">Single &amp; Multi Colour presses</h2>
-
-      <div class="press-grid">
-        <article class="press-card">
-          <div
-            class="press-media"
-            data-video-card
-            data-video-segments="0.00|1.52|1/3 · Feeder;1.52|3.77|2/3 · Feedboard &amp; Register;3.77|5.60|3/3 · Delivery"
-            style="background:#18181B;"
-          >
-            <img src="assets/presses/perle-127.jpg" alt="perle127 colormetal IKEGAI Single-Colour Offset Press" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.9;" />
-            <video class="press-video" data-src="assets/presses/perle-127-reel.mp4" loop muted playsinline preload="none"></video>
-            <span class="press-media-tag">IN-HOUSE</span>
-            <span class="press-media-play">▶ HOVER TO PLAY (3 CLIPS)</span>
-          </div>
-          <div class="press-body">
-            <span class="press-size-badge">In-House Single-Colour</span>
-            <h3 class="press-machine-title title-perle-row">
-              <span class="title-perle">perle<em>127</em></span>
-              <span class="title-cm-ikegami"><em>color</em><span>metal</span> <span class="cm-ikegai">IKEGAI</span></span>
-            </h3>
-            <p style="margin:0;font-size:14px;color:var(--text-secondary);">
-              <strong>Output:</strong> Novels, textbooks, exam booklets &amp; ledgers.
-            </p>
-          </div>
-        </article>
-
-        <article class="press-card">
-          <div class="press-media" data-video-card style="background:#18181B;">
-            <img src="assets/presses/perle.jpg" alt="Color Metal PERLE Single-Colour Offset Press" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.9;" />
-            <span class="press-media-tag">IN-HOUSE</span>
-            <span class="press-media-play">▶ HOVER / TAP 3s PREVIEW</span>
-          </div>
-          <div class="press-body">
-            <span class="press-size-badge">In-House Single-Colour</span>
-            <h3 class="press-machine-title title-perle-slab">PERLE <span class="title-perle-cm">color metal</span></h3>
-            <p style="margin:0;font-size:14px;color:var(--text-secondary);">
-              <strong>Output:</strong> Workbooks, school editions &amp; spot-colour print.
-            </p>
-          </div>
-        </article>
-
-        <article class="press-card">
-          <div
-            class="press-media"
-            data-video-card
-            data-video-segments="0.00|2.15|1/4 · Feeder;2.15|5.02|2/4 · Ink Rollers;5.02|6.57|3/4 · Cylinders (Impression);6.57|9.45|4/4 · Delivery"
-            style="background:#18181B;"
-          >
-            <img src="assets/presses/newkony-l37.jpg" alt="Komori newkony L-37 Single-Colour Offset Press" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.9;" />
-            <video class="press-video" data-src="assets/presses/newkony-l37-reel.mp4" loop muted playsinline preload="none"></video>
-            <span class="press-media-tag">IN-HOUSE</span>
-            <span class="press-media-play">▶ HOVER TO PLAY (4 CLIPS)</span>
-          </div>
-          <div class="press-body">
-            <span class="press-size-badge">In-House Single-Colour</span>
-            <h3 class="press-machine-title title-newkony"><span class="mk-lower">newkony</span><span class="mk-model">L-37</span><span class="mk-brand">KOMORI</span></h3>
-            <p style="margin:0;font-size:14px;color:var(--text-secondary);">
-              <strong>Output:</strong> High-speed books, forms &amp; long-run text pages.
-            </p>
-          </div>
-        </article>
-
-        <article class="press-card">
-          <div
-            class="press-media"
-            data-video-card
-            data-video-segments="0.00|2.12|1/4 · Feeder;2.12|4.75|2/4 · Feedboard &amp; Register;4.75|7.01|3/4 · Cylinders &amp; Rollers;7.01|9.98|4/4 · Delivery"
-            style="background:#18181B;"
-          >
-            <img src="assets/presses/heidelberg-offset.jpg" alt="HEIDELBERG OFFSET 71 x 102 cm 28 x 40 Single-Colour Press" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%;opacity:0.9;" />
-            <video class="press-video" data-src="assets/presses/heidelberg-reel.mp4" loop muted playsinline preload="none"></video>
-            <span class="press-media-tag">IN-HOUSE</span>
-            <span class="press-media-play">▶ HOVER TO PLAY (4 CLIPS)</span>
-          </div>
-          <div class="press-body">
-            <span class="press-size-badge">In-House Single-Colour · Large Format</span>
-            <h3 class="press-machine-title title-heidelberg">
-              HEIDELBERG OFFSET
-              <span class="title-heidelberg-spec">71 × 102 cm · 28 × 40&Prime;</span>
-            </h3>
-            <p style="margin:0;font-size:14px;color:var(--text-secondary);">
-              <strong>Output:</strong> Large-sheet books, crisp ink solids &amp; bulk runs.
-            </p>
-          </div>
-        </article>
-
-        <article class="press-card">
-          <div class="press-media" data-video-card>
-            <span class="press-media-tag">IN-HOUSE</span>
-            <strong class="title-mitsubishi" style="font-size:17px;color:#FFF;">MITSUBISHI DAIYA 1E</strong>
-            <span class="press-media-play">▶ HOVER / TAP 3s PREVIEW</span>
-          </div>
-          <div class="press-body">
-            <span class="press-size-badge">In-House 4-Colour · 51 × 73 cm</span>
-            <h3 class="press-machine-title title-mitsubishi">MITSUBISHI DAIYA 1E</h3>
-            <p style="margin:0;font-size:14px;color:var(--text-secondary);">
-              <strong>Output:</strong> Full-colour books, magazines &amp; bulk brochures.
-            </p>
-          </div>
-        </article>
-
-        <article class="press-card">
-          <div class="press-media" data-video-card>
-            <span class="press-media-tag">IN-HOUSE</span>
-            <strong class="title-shinohara" style="font-size:18px;color:#FFF;">SHINOHARA 66 IV &amp; 52 IV K</strong>
-            <span class="press-media-play">▶ HOVER / TAP 3s PREVIEW</span>
-          </div>
-          <div class="press-body">
-            <span class="press-size-badge">In-House 4-Colour · Precision Colour</span>
-            <h3 class="press-machine-title title-shinohara">SHINOHARA 66 IV &amp; 52 IV K</h3>
-            <p style="margin:0;font-size:14px;color:var(--text-secondary);">
-              <strong>Output:</strong> Vibrant colour covers, annual reports &amp; catalogs.
-            </p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6B. OUR STORY (ESTABLISHED 1996) -->
-  <section class="section section-white" id="story">
-    <div class="container">
-      <div class="story-wrap">
-        <p class="story-kicker">Our Story</p>
-        <h2 class="story-title">Two generations of craft, built in Tiruchirappalli.</h2>
-        <p class="story-copy">
-          Founded by late Aboo Abdullah in 1996 and led today by Managing Director Abdul Rahman — delivering clean, on-time print across India.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. PLACE YOUR ORDER / QUICK QUOTE -->
+  <!-- 6. PLACE YOUR ORDER / QUICK QUOTE -->
   <section class="section" id="quote">
     <div class="container">
       <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
@@ -1226,9 +855,13 @@
         <div class="all-sizes-note">
           <div>
             <strong style="font-size:16px;display:block;">Strictly Printing &amp; Book Binding</strong>
-            <span style="font-size:13.5px;opacity:0.85;">All printing, folding, trimming &amp; binding done in-house.</span>
+            <span style="font-size:13.5px;opacity:0.85;">All printing, folding, trimming &amp; binding done in-house since 1996.</span>
           </div>
-          <a href="press-explore.html" class="pill pill-mag">Explore the Press Cycle →</a>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a href="pressroom.html" class="pill pill-mag">See Our Presses →</a>
+            <a href="press-explore.html" class="pill" style="background:#FFF;color:var(--ap-indigo);">Press Cycle</a>
+            <a href="about.html" class="pill" style="background:transparent;color:#FFF;border:1.5px solid rgba(255,255,255,0.4);">Our Story</a>
+          </div>
         </div>
       </div>
     </div>
@@ -1296,7 +929,7 @@
           <p style="font-size:13px;color:rgba(255,255,255,0.72);margin:0;">33/68, Kiledhar Street, Tiruchirappalli - 620 002 · Est. 1996</p>
         </div>
         <div><h4>Products</h4><ul><li><a href="book-printing.html">Book Printing</a></li><li><a href="diary.html">Diaries &amp; Planners</a></li><li><a href="commercial-products.html">Commercial Print</a></li><li><a href="calendars.html">Monthly Calendars</a></li></ul></div>
-        <div><h4>Capabilities</h4><ul><li>1C &amp; 4C Offset</li><li>Folding &amp; Trimming</li><li>Pinned Softback, Hard &amp; Wiro</li><li><a href="press-explore.html" style="text-decoration:underline;opacity:0.85;">Explore the Press Cycle →</a></li></ul></div>
+        <div><h4>Pressroom &amp; Story</h4><ul><li><a href="pressroom.html">In-House Presses</a></li><li><a href="press-explore.html">Explore the Press Cycle</a></li><li><a href="about.html">Our Story (Est. 1996)</a></li><li>Pinned Softback, Hard &amp; Wiro</li></ul></div>
         <div><h4>Contact</h4><ul><li><a href="mailto:asiantry2@gmail.com">asiantry2@gmail.com</a></li><li><a href="tel:8925497313">8925497313</a></li><li>Mon–Sat Workshop</li></ul></div>
       </div>
       <div class="footer-bottom">
@@ -1322,171 +955,6 @@
     document.getElementById("mob-toggle").addEventListener("click", () => {
       document.getElementById("mob-drawer").classList.toggle("is-open");
     });
-
-    // Desktop: Hover (mouse detected) to play. Mobile: Auto-play centered card in viewport.
-    const pressCards = Array.from(document.querySelectorAll("[data-video-card]"));
-    const isDesktopHover = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-    let activeCard = null;
-    let mobileScrollRaf = null;
-
-    function getStagePill(card) {
-      let pill = card.querySelector(".press-stage-pill");
-      if (!pill) {
-        pill = document.createElement("span");
-        pill.className = "press-stage-pill";
-        card.appendChild(pill);
-      }
-      return pill;
-    }
-
-    function setupCardPlaylist(card) {
-      const video = card.querySelector("video.press-video");
-      if (!video) return null;
-      const segsRaw = card.dataset.videoSegments || "";
-      const segments = segsRaw.split(";").filter(Boolean).map((entry) => {
-        const parts = entry.split("|");
-        return { start: parseFloat(parts[0]) || 0, end: parseFloat(parts[1]) || 999, label: parts.slice(2).join("|") };
-      });
-      const stagePill = getStagePill(card);
-      let playing = false;
-      let loaded = false;
-
-      function ensureLoaded(mode = "auto") {
-        if (!loaded && !video.getAttribute("src") && video.dataset.src) {
-          loaded = true;
-          video.preload = mode;
-          video.src = video.dataset.src;
-          video.load();
-        } else if (mode === "auto" && video.preload !== "auto") {
-          video.preload = "auto";
-        }
-      }
-
-      function syncStage() {
-        if (!playing) return;
-        const t = video.currentTime || 0;
-        const seg = segments.find((s) => t >= s.start && t < s.end) || segments[0];
-        if (seg) stagePill.textContent = "● " + seg.label;
-      }
-
-      video.addEventListener("playing", () => {
-        if (playing) video.classList.add("is-ready");
-      });
-      video.addEventListener("timeupdate", () => {
-        if (playing) {
-          video.classList.add("is-ready");
-          syncStage();
-        }
-      });
-
-      return {
-        ensureLoaded,
-        start() {
-          playing = true;
-          card.classList.add("is-playing");
-          ensureLoaded("auto");
-          if (video.readyState >= 2) video.classList.add("is-ready");
-          syncStage();
-          const p = video.play();
-          if (p && typeof p.catch === "function") p.catch(() => {});
-        },
-        stop() {
-          playing = false;
-          card.classList.remove("is-playing");
-          video.classList.remove("is-ready");
-          video.pause();
-          try { video.currentTime = 0; } catch (_) {}
-          stagePill.textContent = "";
-        }
-      };
-    }
-
-    const cardControllers = new Map();
-
-    // Never download video streams during scroll; load strictly when hovered, tapped, or centered on mobile
-    function stopCard(card) {
-      if (!card) return;
-      const ctrl = cardControllers.get(card);
-      if (ctrl) {
-        ctrl.stop();
-      } else {
-        card.classList.remove("is-playing");
-        getStagePill(card).textContent = "";
-      }
-      if (activeCard === card) activeCard = null;
-    }
-
-    function playCard(card) {
-      if (!card || activeCard === card) return;
-      if (activeCard) stopCard(activeCard);
-      activeCard = card;
-      const ctrl = cardControllers.get(card);
-      if (ctrl) {
-        ctrl.start();
-      } else {
-        card.classList.add("is-playing");
-        getStagePill(card).textContent = "● PLAYING PREVIEW";
-      }
-    }
-
-    function updateMobileCenterPlay() {
-      if (isDesktopHover()) return;
-      const vh = window.innerHeight || document.documentElement.clientHeight;
-      let bestCard = null;
-      let bestDist = Infinity;
-      pressCards.forEach((card) => {
-        const rect = card.getBoundingClientRect();
-        const visible = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
-        const ratio = rect.height > 0 ? visible / rect.height : 0;
-        if (ratio >= 0.5) {
-          const center = rect.top + rect.height / 2;
-          const dist = Math.abs(center - vh * 0.5);
-          if (dist < bestDist) {
-            bestDist = dist;
-            bestCard = card;
-          }
-        }
-      });
-      if (bestCard) playCard(bestCard);
-      else if (activeCard) stopCard(activeCard);
-    }
-
-    pressCards.forEach((card) => {
-      const ctrl = setupCardPlaylist(card);
-      if (ctrl) cardControllers.set(card, ctrl);
-
-      card.addEventListener("mouseenter", () => {
-        if (isDesktopHover()) playCard(card);
-      });
-      card.addEventListener("mouseleave", () => {
-        if (isDesktopHover()) stopCard(card);
-      });
-      card.addEventListener("click", () => {
-        if (activeCard === card) stopCard(card);
-        else playCard(card);
-      });
-    });
-
-    let mobileScrollTimer = null;
-    window.addEventListener("scroll", () => {
-      if (isDesktopHover()) return;
-      if (!mobileScrollRaf) {
-        mobileScrollRaf = requestAnimationFrame(() => {
-          mobileScrollRaf = null;
-          clearTimeout(mobileScrollTimer);
-          mobileScrollTimer = setTimeout(updateMobileCenterPlay, 140);
-        });
-      }
-    }, { passive: true });
-
-    window.addEventListener("resize", () => {
-      if (isDesktopHover()) {
-        if (activeCard) stopCard(activeCard);
-      } else {
-        updateMobileCenterPlay();
-      }
-    });
-    if (!isDesktopHover()) updateMobileCenterPlay();
 
     // FAQ Accordion
     document.querySelectorAll(".faq-q").forEach((btn) => {
