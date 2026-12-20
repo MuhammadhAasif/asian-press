@@ -8,8 +8,8 @@
   <link rel="preload" as="image" href="assets/shopfloor.jpg" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet" /></noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,500&display=swap" rel="stylesheet" /></noscript>
   <style>
     :root {
       --bg-page: #F7F7F5;
@@ -52,9 +52,8 @@
       line-height: 1.55;
       overflow-x: clip;
     }
-    #paths, #quote, #faq, footer { content-visibility: auto; }
-    #paths { contain-intrinsic-size: auto 460px; }
-    #quote { contain-intrinsic-size: auto 840px; }
+    #quote, #faq, footer { content-visibility: auto; }
+    #quote { contain-intrinsic-size: auto 1100px; }
     #faq { contain-intrinsic-size: auto 520px; }
     footer { contain-intrinsic-size: auto 440px; }
     a { color: inherit; text-decoration: none; }
@@ -168,14 +167,6 @@
       font-weight: 500;
       line-height: 1.12;
       letter-spacing: -0.02em;
-      margin: 0 0 12px;
-    }
-    .h2-condensed {
-      font-family: "Barlow Condensed", sans-serif;
-      font-size: clamp(32px, 4.2vw, 48px);
-      font-weight: 800;
-      line-height: 0.96;
-      text-transform: uppercase;
       margin: 0 0 12px;
     }
 
@@ -347,7 +338,7 @@
       gap: 14px;
     }
     .router-card.is-dark { background: var(--bg-ink); color: #FFF; }
-    .router-card h3 { font-family: "Barlow Condensed", sans-serif; font-size: 26px; text-transform: uppercase; margin: 0; }
+    .router-card h3 { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: 25px; letter-spacing: -0.015em; margin: 0; }
     .router-visual {
       background: #FFFFFF;
       border: 1px solid var(--border);
@@ -546,7 +537,7 @@
     .mode-btn { border: none; background: transparent; padding: 8px 16px; border-radius: var(--sq-sm); font-size: 13px; font-weight: 600; cursor: pointer; color: #525257; }
     .mode-btn.is-active { background: var(--ap-indigo); color: #FFF; }
     .quote-wrap { max-width: clamp(760px, 56vw, 1040px); margin-top: 22px; }
-    .panel { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--sq-lg); padding: 24px; }
+    .panel { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--sq-lg); padding: 24px; box-shadow: 0 4px 18px rgba(17,17,17,0.04); }
     .preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
     @media (max-width: 720px) { .preset-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 460px) { .preset-grid { grid-template-columns: 1fr; } }
@@ -735,12 +726,21 @@
     </div>
   </section>
 
-  <!-- 5. PICTORIAL RESULT ROUTER -->
-  <section class="section section-white" id="paths">
+  <!-- 5. UNIFIED ORDER SECTION (BATCH ROUTER + ORDER BUILDER) -->
+  <section class="section section-white" id="quote">
     <div class="container">
-      <div class="kicker">Small or Bulk</div>
-      <h2 class="h2-serif">Order now.</h2>
-      <div class="router-grid">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+        <div>
+          <div class="kicker">Small or Bulk</div>
+          <h2 class="h2-serif" style="margin:0;">Order now.</h2>
+        </div>
+        <div class="mode-switch">
+          <button type="button" class="mode-btn is-active" data-mode="d2c">Quick Order</button>
+          <button type="button" class="mode-btn" data-mode="b2b">Bulk / Agency</button>
+        </div>
+      </div>
+
+      <div class="router-grid" id="paths">
         <div class="router-card">
           <div>
             <div class="router-visual" aria-hidden="true">
@@ -757,7 +757,7 @@
             <h3>Small Batch</h3>
             <p class="router-desc">Samples, small runs &amp; quick booklets.</p>
           </div>
-          <a href="#quote" class="pill pill-outline" data-jump-preset="book">Start Small Quote</a>
+          <a href="#order-form" class="pill pill-outline" data-jump-preset="book">Start Small Quote</a>
         </div>
 
         <div class="router-card">
@@ -776,7 +776,7 @@
             <h3>Full-Colour Print</h3>
             <p class="router-desc">Covers, brochures &amp; catalogs.</p>
           </div>
-          <a href="#quote" class="pill pill-primary" data-jump-preset="brochure">Quote Colour Run</a>
+          <a href="#order-form" class="pill pill-primary" data-jump-preset="brochure">Quote Colour Run</a>
         </div>
 
         <div class="router-card is-dark">
@@ -797,27 +797,11 @@
             <h3>Bulk &amp; Publishers</h3>
             <p class="router-desc">Books, magazines &amp; bulk runs — bound at scale.</p>
           </div>
-          <a href="#quote" class="pill pill-mag" data-jump-mode="b2b">Start Bulk Quote</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. PLACE YOUR ORDER / QUICK QUOTE -->
-  <section class="section" id="quote">
-    <div class="container">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
-        <div>
-          <div class="kicker">Place Your Order</div>
-          <h2 class="h2-condensed" style="margin:0;">Order Print or Request a Call</h2>
-        </div>
-        <div class="mode-switch">
-          <button type="button" class="mode-btn is-active" data-mode="d2c">Quick Order</button>
-          <button type="button" class="mode-btn" data-mode="b2b">Bulk / Agency</button>
+          <a href="#order-form" class="pill pill-mag" data-jump-mode="b2b">Start Bulk Quote</a>
         </div>
       </div>
 
-      <div class="quote-wrap">
+      <div class="quote-wrap" id="order-form">
         <div class="panel">
           <div id="d2c-fields">
             <div class="kicker">1. Choose a Project</div>
@@ -951,8 +935,8 @@
     </div>
   </section>
 
-  <!-- 8. QUICK FAQ -->
-  <section class="section section-white" id="faq">
+  <!-- 6. QUICK FAQ -->
+  <section class="section" id="faq">
     <div class="container" style="max-width:clamp(760px, 56vw, 1060px);">
       <div class="kicker">Quick Answers</div>
       <h2 class="h2-serif">Everything else you need to know.</h2>
