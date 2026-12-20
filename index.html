@@ -37,7 +37,7 @@
     *, *::before, *::after { box-sizing: border-box; }
     @supports (corner-shape: squircle) {
       .pill, .mobile-btn, .nav-dropdown, .hero-badge, .shopfloor-slot,
-      .prod-card, .router-card, .router-visual, .all-sizes-note, .peek-thumb,
+      .prod-card, .all-sizes-note, .peek-thumb,
       .mode-switch, .mode-btn, .panel, .preset-card, .faq-item,
       .dock-call, .wa-float, .mob-dock-btn, .fg input, .fg select {
         corner-shape: squircle;
@@ -319,57 +319,7 @@
     .prod-card:hover > img { transform: scale(1.03); }
     .prod-card:hover .prod-arrow { transform: translateX(2px) scale(1.05); }
 
-    /* 3-Tier Print Method Router (from 1stimpression.in) */
-    .router-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-      margin-top: 24px;
-    }
-    @media (max-width: 820px) { .router-grid { grid-template-columns: 1fr; } }
-    .router-card {
-      background: var(--bg-page);
-      border: 1px solid var(--border);
-      border-radius: var(--sq-lg);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .router-card.is-dark { background: var(--bg-ink); color: #FFF; }
-    .router-card h3 { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: 25px; letter-spacing: -0.015em; margin: 0; }
-    .router-visual {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: var(--sq-md);
-      height: 124px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      margin-bottom: 4px;
-    }
-    .router-card.is-dark .router-visual {
-      background: rgba(255, 255, 255, 0.06);
-      border-color: rgba(255, 255, 255, 0.14);
-    }
-    .router-visual svg { width: 100%; max-width: 190px; height: 96px; display: block; }
-    .router-desc { margin: 4px 0 0; font-size: 14px; color: var(--text-secondary); }
-    .router-card.is-dark .router-desc { color: rgba(255,255,255,0.78); }
-
-    /* Compact GSM & Capacity Cheat-Sheet Tabs */
-    .tab-row { display: inline-flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
-    .tab-btn { background: var(--bg-apple); border: 1px solid var(--border); border-radius: var(--sq-sm); padding: 7px 14px; font-size: 12.5px; font-weight: 600; cursor: pointer; color: var(--text-secondary); }
-    .tab-btn.is-active { background: var(--ap-indigo); color: #FFF; border-color: var(--ap-indigo); }
-    .cheat-table { width: 100%; border-collapse: collapse; background: #FFF; border: 1px solid var(--border); border-radius: var(--sq-md); overflow: hidden; font-size: 13.5px; }
-    .cheat-table th, .cheat-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); text-align: left; }
-    .cheat-table th { background: var(--bg-apple); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-secondary); }
-    @media (max-width: 440px) {
-      .cheat-table { font-size: 11.5px; }
-      .cheat-table th, .cheat-table td { padding: 8px 6px; }
-      .cheat-table th { font-size: 10px; }
-    }
+    /* Fixed Quick-Action Docks */
     .desktop-dock {
       position: fixed; bottom: 18px; right: 18px; z-index: 80;
       display: flex; gap: 8px; align-items: center;
@@ -599,7 +549,7 @@
           <div class="nav-dropdown">
             <a href="pressroom.html">Single &amp; Multi Colour Presses</a>
             <a href="press-explore.html">Explore the Press (Cycle)</a>
-            <a href="#paths">Small &amp; Bulk Orders</a>
+            <a href="#quote">Order Now</a>
           </div>
         </li>
         <li class="nav-item">
@@ -737,67 +687,6 @@
         <div class="mode-switch">
           <button type="button" class="mode-btn is-active" data-mode="d2c">Quick Order</button>
           <button type="button" class="mode-btn" data-mode="b2b">Bulk / Agency</button>
-        </div>
-      </div>
-
-      <div class="router-grid" id="paths">
-        <div class="router-card">
-          <div>
-            <div class="router-visual" aria-hidden="true">
-              <svg viewBox="0 0 180 96" fill="none">
-                <rect x="26" y="24" width="68" height="54" rx="6" fill="#F5F5F7" stroke="#0E0A6B" stroke-width="2"/>
-                <rect x="44" y="16" width="68" height="54" rx="6" fill="#FFF2F9" stroke="#FF008C" stroke-width="2"/>
-                <rect x="64" y="10" width="76" height="58" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
-                <line x1="76" y1="24" x2="124" y2="24" stroke="#0E0A6B" stroke-width="2.5" stroke-linecap="round"/>
-                <line x1="76" y1="34" x2="116" y2="34" stroke="#76767C" stroke-width="2" stroke-linecap="round"/>
-                <line x1="76" y1="43" x2="108" y2="43" stroke="#76767C" stroke-width="2" stroke-linecap="round"/>
-                <rect x="76" y="52" width="26" height="7" rx="3" fill="#FF008C"/>
-              </svg>
-            </div>
-            <h3>Small Batch</h3>
-            <p class="router-desc">Samples, small runs &amp; quick booklets.</p>
-          </div>
-          <a href="#order-form" class="pill pill-outline" data-jump-preset="book">Start Small Quote</a>
-        </div>
-
-        <div class="router-card">
-          <div>
-            <div class="router-visual" aria-hidden="true">
-              <svg viewBox="0 0 180 96" fill="none">
-                <rect x="18" y="18" width="52" height="62" rx="6" fill="#00AEEF" opacity="0.22" stroke="#00AEEF" stroke-width="2"/>
-                <rect x="58" y="12" width="54" height="66" rx="6" fill="#FF008C" opacity="0.2" stroke="#FF008C" stroke-width="2"/>
-                <rect x="96" y="18" width="60" height="62" rx="6" fill="#FFFFFF" stroke="#0E0A6B" stroke-width="2"/>
-                <circle cx="115" cy="37" r="9" fill="#FF008C"/>
-                <circle cx="131" cy="37" r="9" fill="#00AEEF" opacity="0.8"/>
-                <circle cx="123" cy="51" r="9" fill="#F5B800" opacity="0.85"/>
-                <line x1="106" y1="68" x2="146" y2="68" stroke="#111111" stroke-width="2.5" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3>Full-Colour Print</h3>
-            <p class="router-desc">Covers, brochures &amp; catalogs.</p>
-          </div>
-          <a href="#order-form" class="pill pill-primary" data-jump-preset="brochure">Quote Colour Run</a>
-        </div>
-
-        <div class="router-card is-dark">
-          <div>
-            <div class="router-visual" aria-hidden="true">
-              <svg viewBox="0 0 180 96" fill="none">
-                <rect x="28" y="54" width="124" height="22" rx="5" fill="#0E0A6B" stroke="#FFFFFF" stroke-width="1.8"/>
-                <rect x="34" y="34" width="114" height="20" rx="5" fill="#FF008C" stroke="#FFFFFF" stroke-width="1.8"/>
-                <rect x="40" y="14" width="102" height="20" rx="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.8"/>
-                <rect x="40" y="14" width="14" height="20" rx="3" fill="#0E0A6B"/>
-                <rect x="34" y="34" width="14" height="20" rx="3" fill="#111111"/>
-                <rect x="28" y="54" width="14" height="22" rx="3" fill="#FF008C"/>
-                <line x1="62" y1="24" x2="128" y2="24" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
-                <line x1="56" y1="44" x2="126" y2="44" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-                <line x1="52" y1="65" x2="132" y2="65" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <h3>Bulk &amp; Publishers</h3>
-            <p class="router-desc">Books, magazines &amp; bulk runs — bound at scale.</p>
-          </div>
-          <a href="#order-form" class="pill pill-mag" data-jump-mode="b2b">Start Bulk Quote</a>
         </div>
       </div>
 
