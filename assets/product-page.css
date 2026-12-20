@@ -69,10 +69,10 @@ img { max-width: 100%; display: block; }
 .pill-outline { background: transparent; border: 1.5px solid var(--ap-indigo); color: var(--ap-indigo); }
 
 /* Hero */
-.page-hero { background: #FFFFFF; border-bottom: 1px solid var(--border); padding: clamp(32px, 5vw, 56px) 0; }
+.page-hero { background: #FFFFFF; border-bottom: 1px solid var(--border); padding: clamp(40px, 5vw, 60px) 0; }
 .crumb { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 12px; display: flex; gap: 8px; align-items: center; }
 .crumb a { color: var(--ap-indigo); }
-.hero-split { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(24px, 4vw, 48px); align-items: center; }
+.hero-split { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: clamp(20px, 3vw, 40px); align-items: center; }
 @media (max-width: 860px) { .hero-split { grid-template-columns: 1fr; } }
 .h1-editorial { font-family: "Newsreader", Georgia, serif; font-weight: 500; letter-spacing: -0.025em; line-height: 1.06; font-size: clamp(34px, 4.4vw, 54px); margin: 0 0 14px; color: var(--ap-indigo); }
 .lead { font-size: 16px; color: var(--text-secondary); margin: 0 0 22px; max-width: 560px; line-height: 1.6; }
@@ -81,12 +81,12 @@ img { max-width: 100%; display: block; }
 .hero-visual img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Sections & Grids */
-.section { padding: clamp(44px, 5vw, 68px) 0; }
+.section { padding: clamp(44px, 5.5vw, 68px) 0; }
 .section-white { background: #FFFFFF; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 .kicker { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ap-indigo); margin-bottom: 8px; }
 .h2-serif { font-family: "Newsreader", Georgia, serif; font-weight: 500; letter-spacing: -0.025em; line-height: 1.1; font-size: clamp(26px, 3.2vw, 40px); margin: 0 0 10px; }
 
-.spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 24px; }
+.spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 22px; }
 .spec-grid-2 { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 860px) { .spec-grid, .spec-grid-2 { grid-template-columns: 1fr; } }
 
