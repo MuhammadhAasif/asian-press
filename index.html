@@ -318,6 +318,14 @@
     }
     .prod-card:hover > img { transform: scale(1.03); }
     .prod-card:hover .prod-arrow { transform: translateX(2px) scale(1.05); }
+    @media (max-width: 640px) {
+      .products-grid { gap: 12px; margin-top: 18px; }
+      .prod-card { min-height: 0; aspect-ratio: 16 / 8.5; max-height: 210px; }
+      .prod-overlay { padding: 14px 16px; gap: 10px; }
+      .prod-card h3 { font-size: 21px; margin-bottom: 3px; }
+      .prod-sub { font-size: 12.5px; }
+      .prod-arrow { width: 38px; height: 38px; font-size: 16px; }
+    }
 
     /* Fixed Quick-Action Docks */
     .desktop-dock {
