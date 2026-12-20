@@ -389,7 +389,7 @@
 
     /* Visual Pressroom & Story Peek Card (Lightweight Real Photos, 0 Video) */
     .all-sizes-note {
-      margin-top: 22px;
+      margin-top: 0;
       background: var(--bg-ink);
       color: #FFFFFF;
       border-radius: var(--sq-lg);
@@ -400,10 +400,9 @@
     }
     .peek-strip {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 10px;
     }
-    @media (max-width: 600px) { .peek-strip { grid-template-columns: repeat(2, 1fr); } }
     .peek-thumb {
       position: relative;
       display: block;
@@ -494,7 +493,14 @@
     .mode-switch { display: inline-flex; background: #E7E7E4; padding: 4px; border-radius: var(--sq-md); gap: 4px; flex-wrap: wrap; }
     .mode-btn { border: none; background: transparent; padding: 8px 16px; border-radius: var(--sq-sm); font-size: 13px; font-weight: 600; cursor: pointer; color: #525257; }
     .mode-btn.is-active { background: var(--ap-indigo); color: #FFF; }
-    .quote-wrap { max-width: clamp(760px, 56vw, 1040px); margin-top: 22px; }
+    .quote-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.38fr) minmax(0, 0.85fr);
+      gap: 22px;
+      align-items: start;
+      margin-top: 22px;
+    }
+    @media (max-width: 920px) { .quote-wrap { grid-template-columns: 1fr; } }
     .panel { background: #FFFFFF; border: 1px solid var(--border); border-radius: var(--sq-lg); padding: 24px; box-shadow: 0 4px 18px rgba(17,17,17,0.04); }
     .preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
     @media (max-width: 720px) { .preset-grid { grid-template-columns: repeat(2, 1fr); } }
