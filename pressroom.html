@@ -24,6 +24,10 @@
     .press-media-tag { position: absolute; top: 12px; left: 12px; z-index: 2; background: rgba(17,17,17,0.78); color: #FFF; font-size: 10.5px; font-weight: 600; padding: 4px 10px; border-radius: var(--sq-xs); border: 1px solid rgba(255,255,255,0.2); }
     .press-media-play { position: absolute; bottom: 12px; right: 12px; z-index: 2; background: var(--ap-magenta); color: #FFF; font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: var(--sq-xs); }
     .press-stage-pill { position: absolute; top: 12px; right: 12px; z-index: 2; background: #16A34A; color: #FFF; font-size: 10.5px; font-weight: 700; padding: 4px 10px; border-radius: var(--sq-xs); opacity: 0; pointer-events: none; transition: opacity 0.18s ease; }
+    .press-media-split { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #18181B; }
+    .press-split-pane { position: relative; overflow: hidden; }
+    .press-split-pane img { width: 100%; height: 100%; object-fit: cover; opacity: 0.92; display: block; }
+    .press-split-cap { position: absolute; left: 8px; bottom: 8px; z-index: 2; background: rgba(17,17,17,0.78); color: #FFF; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); letter-spacing: 0.03em; }
     .press-media.is-playing .press-stage-pill { opacity: 1; }
     video.press-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: translateZ(0); transition: opacity 0.22s ease; z-index: 1; pointer-events: none; }
     .press-media.is-playing video.press-video.is-ready { opacity: 1; }
@@ -151,10 +155,11 @@
         </article>
 
         <article class="press-card">
-          <div class="press-media" data-video-card>
+          <div class="press-media" data-video-card data-video-segments="0.00|0.94|1/4 · Feed &amp; Register;0.94|2.79|2/4 · Ink Rollers;2.79|6.59|3/4 · 4-Colour Cylinders;6.59|9.36|4/4 · Delivery" style="background:#18181B;">
+            <img src="assets/presses/daiya-1e.jpg" alt="MITSUBISHI DAIYA 1E 4-Colour Offset Press" loading="lazy" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0.94;" />
+            <video class="press-video" data-src="assets/presses/daiya-1e-reel.mp4" loop muted playsinline preload="none"></video>
             <span class="press-media-tag">IN-HOUSE</span>
-            <strong class="title-mitsubishi" style="font-size:17px;color:#FFF;">MITSUBISHI DAIYA 1E</strong>
-            <span class="press-media-play">▶ HOVER / TAP 3s PREVIEW</span>
+            <span class="press-media-play">▶ HOVER TO PLAY (7 CLIPS)</span>
           </div>
           <div class="press-body">
             <span class="press-size-badge">In-House 4-Colour · 51 × 73 cm</span>
@@ -164,10 +169,18 @@
         </article>
 
         <article class="press-card">
-          <div class="press-media" data-video-card>
+          <div class="press-media" style="cursor:default;">
+            <div class="press-media-split">
+              <div class="press-split-pane">
+                <img src="assets/presses/shinohara-66iv.jpg" alt="SHINOHARA 66 IV 4-Colour Offset Press" loading="lazy" decoding="async" />
+                <span class="press-split-cap">66 IV</span>
+              </div>
+              <div class="press-split-pane">
+                <img src="assets/presses/shinohara-52ivk.jpg" alt="SHINOHARA 52 IV K 4-Colour Offset Press" loading="lazy" decoding="async" />
+                <span class="press-split-cap">52 IV K</span>
+              </div>
+            </div>
             <span class="press-media-tag">IN-HOUSE</span>
-            <strong class="title-shinohara" style="font-size:18px;color:#FFF;">SHINOHARA 66 IV &amp; 52 IV K</strong>
-            <span class="press-media-play">▶ HOVER / TAP 3s PREVIEW</span>
           </div>
           <div class="press-body">
             <span class="press-size-badge">In-House 4-Colour · Precision Colour</span>
@@ -230,6 +243,7 @@
     const pressCards = Array.from(document.querySelectorAll("[data-video-card]"));
     const isDesktopHover = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     let activeCard = null;
+    let lastHoverAt = 0;
     let mobileScrollRaf = null;
     let mobileScrollTimer = null;
 
@@ -341,10 +355,15 @@
     pressCards.forEach((card) => {
       const ctrl = setupCardPlaylist(card);
       if (ctrl) cardControllers.set(card, ctrl);
-      card.addEventListener("mouseenter", () => { if (isDesktopHover()) playCard(card); });
+      card.addEventListener("mouseenter", () => {
+        if (isDesktopHover()) {
+          lastHoverAt = Date.now();
+          playCard(card);
+        }
+      });
       card.addEventListener("mouseleave", () => { if (isDesktopHover()) stopCard(card); });
       card.addEventListener("click", () => {
-        if (activeCard === card) stopCard(card);
+        if (activeCard === card && Date.now() - lastHoverAt > 450) stopCard(card);
         else playCard(card);
       });
     });
