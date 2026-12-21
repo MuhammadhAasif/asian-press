@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /quote-confirm.html
+
+Sitemap: https://muhammadhaasif.github.io/asian-press/sitemap.xml
